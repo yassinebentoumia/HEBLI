@@ -129,7 +129,7 @@ export default function ShiftReport() {
   const handlePrint = () => window.print();
 
   return (
-    <div className="min-h-screen bg-[#0B1512] text-white">
+    <div className="min-h-screen bg-[#15110F] text-white">
       <style>{`
         @media print {
           body { background: #fff !important; color: #000 !important; }
@@ -149,7 +149,7 @@ export default function ShiftReport() {
         }
       `}</style>
 
-      <header className="no-print sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B1512]/80 backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-40 border-b border-white/[0.06] bg-[#15110F]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
           <button
             onClick={() => navigate('/owner')}
@@ -159,8 +159,8 @@ export default function ShiftReport() {
           </button>
           <div>
             <h1 className="text-lg font-bold tracking-tight flex items-center gap-2">
-              <FileText className="h-5 w-5 text-[#D4AF37]" />
-              <span className="text-[#D4AF37]">HEBLI</span> Rapport
+              <FileText className="h-5 w-5 text-[#EDAB70]" />
+              <span className="text-[#EDAB70]">HEBLI</span> Rapport
             </h1>
             <p className="text-[10px] sm:text-xs text-white/30">{user?.name}</p>
           </div>
@@ -168,7 +168,7 @@ export default function ShiftReport() {
           {user?.role === 'Administrator' && (
             <button
               onClick={handlePrint}
-              className="rounded-xl bg-[#D4AF37] px-4 py-2 text-xs font-bold text-black hover:bg-amber-400 transition-colors flex items-center gap-1.5"
+              className="rounded-xl bg-[#EDAB70] px-4 py-2 text-xs font-bold text-black hover:bg-amber-400 transition-colors flex items-center gap-1.5"
             >
               <Printer className="h-4 w-4" /> Print
             </button>
@@ -179,13 +179,13 @@ export default function ShiftReport() {
       <main className="mx-auto max-w-5xl px-4 py-6 sm:py-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-          className="print-area rounded-3xl border border-white/[0.06] bg-[#0E1A16] shadow-2xl"
+          className="print-area rounded-3xl border border-white/[0.06] bg-[#201A17] shadow-2xl"
         >
           {/* HEAD */}
           <div className="p-6 sm:p-10 border-b border-white/[0.06]">
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div>
-                <div className="text-3xl sm:text-4xl font-black tracking-tight text-[#D4AF37] print-gold">HEBLI</div>
+                <div className="text-3xl sm:text-4xl font-black tracking-tight text-[#EDAB70] print-gold">HEBLI</div>
                 <div className="mt-1 text-[11px] tracking-[0.2em] text-white/40 uppercase">Rapport de Shift</div>
               </div>
               <div className="text-right space-y-1">
@@ -240,7 +240,7 @@ export default function ShiftReport() {
                           <td className="px-4 py-2.5 font-medium">{r.name}</td>
                           <td className="px-4 py-2.5 text-right font-mono">{r.qty}</td>
                           <td className="px-4 py-2.5 text-right text-white/60">{formatMoney(r.unitPrice)}</td>
-                          <td className="px-4 py-2.5 text-right font-bold text-[#D4AF37] print-gold">
+                          <td className="px-4 py-2.5 text-right font-bold text-[#EDAB70] print-gold">
                             {formatMoney(r.total)}
                           </td>
                         </tr>
@@ -249,12 +249,12 @@ export default function ShiftReport() {
                   </tbody>
                   {productRows.length > 0 && (
                     <tfoot>
-                      <tr className="border-t-2 border-[#D4AF37]/40 print-bg-light">
+                      <tr className="border-t-2 border-[#EDAB70]/40 print-bg-light">
                         <td colSpan={2} className="px-4 py-3 text-xs uppercase tracking-wider text-white/50 font-semibold">
                           Sous-total ventes ({totalUnits} unités · {totalOrders} commandes)
                         </td>
                         <td colSpan={2}></td>
-                        <td className="px-4 py-3 text-right font-bold text-[#D4AF37] print-gold text-base">
+                        <td className="px-4 py-3 text-right font-bold text-[#EDAB70] print-gold text-base">
                           {formatMoney(totalSales)}
                         </td>
                       </tr>
@@ -288,7 +288,7 @@ export default function ShiftReport() {
                     <tbody>
                       {matchedInvoices.map((inv) => (
                         <tr key={inv.id} className="border-t border-white/[0.04]">
-                          <td className="px-4 py-2.5 font-bold text-[#D4AF37] print-gold">{inv.number}</td>
+                          <td className="px-4 py-2.5 font-bold text-[#EDAB70] print-gold">{inv.number}</td>
                           <td className="px-4 py-2.5">{inv.supplierName}</td>
                           <td className="px-4 py-2.5 text-white/60">{inv.cashierName}</td>
                           <td className="px-4 py-2.5 text-right text-white/60">{inv.lines.length}</td>
@@ -313,11 +313,11 @@ export default function ShiftReport() {
           </div>
 
           {/* FOOT */}
-          <div className="p-6 sm:p-10 border-t-2 border-[#D4AF37]/40 bg-gradient-to-r from-[#D4AF37]/5 to-transparent print-bg-light">
+          <div className="p-6 sm:p-10 border-t-2 border-[#EDAB70]/40 bg-gradient-to-r from-[#EDAB70]/5 to-transparent print-bg-light">
             <div className="grid sm:grid-cols-3 gap-4">
               <div>
                 <div className="text-[10px] uppercase tracking-[0.15em] text-white/40">Total Ventes</div>
-                <div className="text-2xl sm:text-3xl font-black text-[#D4AF37] print-gold tracking-tight mt-1">
+                <div className="text-2xl sm:text-3xl font-black text-[#EDAB70] print-gold tracking-tight mt-1">
                   {formatMoney(totalSales)}
                 </div>
               </div>

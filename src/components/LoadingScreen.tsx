@@ -17,7 +17,7 @@ export default function LoadingScreen() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0B1512]"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#15110F]"
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: 'easeInOut' }}
         >
@@ -28,7 +28,7 @@ export default function LoadingScreen() {
             className="text-center"
           >
             <motion.h1
-              className="text-6xl md:text-8xl font-bold tracking-tighter text-[#D4AF37]"
+              className="text-6xl md:text-8xl font-bold tracking-tighter text-[#EDAB70]"
               initial={{ y: 20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -52,7 +52,7 @@ export default function LoadingScreen() {
               {[0, 1, 2].map((i) => (
                 <motion.div
                   key={i}
-                  className="h-1 rounded-full bg-gradient-to-r from-[#D4AF37] to-amber-400"
+                  className="h-1 rounded-full bg-gradient-to-r from-[#EDAB70] to-[#E69455]"
                   animate={{
                     width: [8, 32, 8],
                     opacity: [0.4, 1, 0.4],

@@ -26,11 +26,11 @@ export default function GoldButton({
 
   const variantClasses = {
     primary:
-      'bg-gradient-to-r from-[#D4AF37] to-amber-500 text-black font-semibold hover:from-amber-400 hover:to-[#D4AF37] shadow-lg shadow-[#D4AF37]/20',
+      'bg-gradient-to-r from-[#EDAB70] to-amber-500 text-black font-semibold hover:from-amber-400 hover:to-[#EDAB70] shadow-lg shadow-[#EDAB70]/20',
     secondary:
       'bg-white/5 text-white border border-white/10 hover:bg-white/10 hover:border-white/20',
     outline:
-      'bg-transparent text-[#D4AF37] border border-[#D4AF37]/50 hover:bg-[#D4AF37]/10 hover:border-[#D4AF37]',
+      'bg-transparent text-[#EDAB70] border border-[#EDAB70]/50 hover:bg-[#EDAB70]/10 hover:border-[#EDAB70]',
     ghost: 'bg-transparent text-white/70 hover:text-white hover:bg-white/5',
   };
 

@@ -50,10 +50,10 @@ export default function StaffLogin() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B1512] px-4 relative">
+    <div className="login-room flex min-h-screen items-center justify-center bg-[#15110F] px-4 relative">
       {/* Background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(212,175,55,0.06)_0%,_transparent_70%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(237,171,112,0.06)_0%,_transparent_70%)]" />
         <div
           className="absolute inset-0 opacity-[0.02]"
           style={{
@@ -90,7 +90,7 @@ export default function StaffLogin() {
           </motion.div>
 
           <h2 className="text-2xl font-bold tracking-tight">
-            <span className="text-[#D4AF37] tracking-[0.15em]">HEBLI</span> Staff
+            <span className="text-[#EDAB70] tracking-[0.15em]">HEBLI</span> Staff
           </h2>
           <p className="mt-1 text-[10px] tracking-[0.3em] uppercase text-white/40">Coffee × Working Space</p>
           <p className="mt-2 text-sm text-white/40">Enter your secure PIN to access the dashboard.</p>
@@ -121,7 +121,7 @@ export default function StaffLogin() {
                 onChange={(e) => { setPin(e.target.value.replace(/\D/g, '').slice(0, 4)); setError(''); }}
                 onKeyDown={(e) => e.key === 'Enter' && handleLogin()}
                 maxLength={4}
-                className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-3.5 pl-11 pr-4 text-center text-2xl tracking-[0.5em] text-white placeholder:text-white/10 outline-none focus:border-[#D4AF37]/50 transition-colors"
+                className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-3.5 pl-11 pr-4 text-center text-2xl tracking-[0.5em] text-white placeholder:text-white/10 outline-none focus:border-[#EDAB70]/50 transition-colors"
               />
             </div>
 

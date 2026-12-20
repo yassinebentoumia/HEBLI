@@ -67,7 +67,7 @@ export default function InstallAppButton() {
     <>
       <button
         onClick={openInstall}
-        className="flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/40 bg-gradient-to-r from-[#D4AF37]/15 to-amber-600/10 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold text-[#D4AF37] hover:from-[#D4AF37]/25 hover:to-amber-600/20 hover:border-[#D4AF37]/60 transition-all active:scale-[0.97] shadow-[0_6px_20px_-8px_rgba(212,175,55,0.5)]"
+        className="flex items-center gap-1.5 rounded-xl border border-[#EDAB70]/40 bg-gradient-to-r from-[#EDAB70]/15 to-[#D0824F]/10 px-3 sm:px-3.5 py-2 text-[11px] sm:text-xs font-semibold text-[#EDAB70] hover:from-[#EDAB70]/25 hover:to-[#D0824F]/20 hover:border-[#EDAB70]/60 transition-all active:scale-[0.97] shadow-[0_6px_20px_-8px_rgba(237,171,112,0.5)]"
         title="Installer l'application HEBLI"
       >
         <Download className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
@@ -87,12 +87,12 @@ export default function InstallAppButton() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-sm rounded-2xl border border-white/[0.08] bg-[#0E1A16] p-6"
+              className="w-full max-w-sm rounded-2xl border border-white/[0.08] bg-[#201A17] p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start gap-3 mb-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15 flex-shrink-0">
-                  <Smartphone className="h-5 w-5 text-[#D4AF37]" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDAB70]/15 flex-shrink-0">
+                  <Smartphone className="h-5 w-5 text-[#EDAB70]" />
                 </div>
                 <div className="flex-1">
                   <h3 className="text-base font-bold">Installer HEBLI</h3>
@@ -104,27 +104,27 @@ export default function InstallAppButton() {
               </div>
               <ol className="space-y-3 text-sm text-white/70">
                 <li className="flex gap-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D4AF37] text-black text-xs font-bold flex-shrink-0">1</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EDAB70] text-black text-xs font-bold flex-shrink-0">1</span>
                   <span>
                     Tap the <strong className="text-white">Share</strong> button in Safari
                     <span className="ml-1 inline-block">⬆️</span>
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D4AF37] text-black text-xs font-bold flex-shrink-0">2</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EDAB70] text-black text-xs font-bold flex-shrink-0">2</span>
                   <span>
                     Scroll and tap <strong className="text-white">"Add to Home Screen"</strong>
                     <span className="ml-1 inline-block">➕</span>
                   </span>
                 </li>
                 <li className="flex gap-3">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#D4AF37] text-black text-xs font-bold flex-shrink-0">3</span>
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#EDAB70] text-black text-xs font-bold flex-shrink-0">3</span>
                   <span>Tap <strong className="text-white">"Add"</strong> — done! HEBLI is now an app on your phone.</span>
                 </li>
               </ol>
               <button
                 onClick={() => setShowIOSHelp(false)}
-                className="mt-6 w-full rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black hover:bg-amber-400"
+                className="mt-6 w-full rounded-xl bg-[#EDAB70] py-3 text-sm font-bold text-black hover:bg-amber-400"
               >
                 Got it
               </button>

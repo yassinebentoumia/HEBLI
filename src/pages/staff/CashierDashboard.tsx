@@ -1,3 +1,4 @@
+import {photo} from "@/utils/photo";
 // ============================================================
 // HEBLI – Waiter Dashboard  (internal role value stays "Cashier")
 // ============================================================
@@ -180,15 +181,15 @@ export default function CashierDashboard() {
   const detailOrder = detailTable !== null ? tableMap.get(detailTable) : undefined;
 
   return (
-    <div className="min-h-screen bg-[#0B1512] text-white">
+    <div className="workroom min-h-screen bg-[#15110F] text-white">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B1512]/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#15110F]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center gap-2 sm:gap-4 px-3 sm:px-4 py-3 flex-wrap">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <HebliMark className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0" />
             <div className="min-w-0">
               <h1 className="text-base sm:text-lg font-bold tracking-tight truncate">
-                <span className="text-[#D4AF37] tracking-[0.15em]">HEBLI</span>{' '}
+                <span className="text-[#EDAB70] tracking-[0.15em]">HEBLI</span>{' '}
                 <span className="hidden sm:inline">{waiterTitle}</span>
               </h1>
               <p className="text-[9px] sm:text-[10px] text-white/35 truncate tracking-[0.2em] uppercase">Coffee × Working Space</p>
@@ -208,8 +209,8 @@ export default function CashierDashboard() {
             exit={{ x: -80, opacity: 0 }}
             className="fixed left-4 top-20 z-50"
           >
-            <div className="flex items-center gap-3 rounded-2xl border border-[#D4AF37]/30 bg-[#12211C] px-5 py-3 shadow-2xl shadow-[#D4AF37]/10">
-              <Bell className="h-4 w-4 text-[#D4AF37]" />
+            <div className="flex items-center gap-3 rounded-2xl border border-[#EDAB70]/30 bg-[#2B231F] px-5 py-3 shadow-2xl shadow-[#EDAB70]/10">
+              <Bell className="h-4 w-4 text-[#EDAB70]" />
               <span className="text-sm font-medium">🔔 {toast}</span>
             </div>
           </motion.div>
@@ -224,13 +225,13 @@ export default function CashierDashboard() {
         <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-4">
           <button
             onClick={() => navigate('/cashier/invoice')}
-            className="group relative overflow-hidden rounded-2xl border border-[#D4AF37]/30 bg-gradient-to-br from-[#D4AF37]/10 to-amber-600/5 p-6 text-center transition-all hover:border-[#D4AF37]/60 hover:from-[#D4AF37]/20 active:scale-[0.98]"
+            className="group relative overflow-hidden rounded-2xl border border-[#EDAB70]/30 bg-gradient-to-br from-[#EDAB70]/10 to-[#D0824F]/5 p-6 text-center transition-all hover:border-[#EDAB70]/60 hover:from-[#EDAB70]/20 active:scale-[0.98]"
           >
             <div className="relative flex items-center justify-center gap-2 mb-2">
-              <FileText className="h-3.5 w-3.5 text-[#D4AF37]" />
-              <div className="text-[10px] font-semibold tracking-[0.1em] text-[#D4AF37] uppercase">Facture</div>
+              <FileText className="h-3.5 w-3.5 text-[#EDAB70]" />
+              <div className="text-[10px] font-semibold tracking-[0.1em] text-[#EDAB70] uppercase">Facture</div>
             </div>
-            <div className="relative text-xl sm:text-2xl font-bold text-[#D4AF37]">+ Nouvelle</div>
+            <div className="relative text-xl sm:text-2xl font-bold text-[#EDAB70]">+ Nouvelle</div>
             <div className="relative mt-1 text-[10px] sm:text-xs text-white/40">Créer une facture fournisseur</div>
           </button>
 
@@ -249,10 +250,10 @@ export default function CashierDashboard() {
 
         {/* NEW COMMANDS */}
         <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wider uppercase text-white/40">
-          <Sparkles className="h-4 w-4 text-[#D4AF37]" />
+          <Sparkles className="h-4 w-4 text-[#EDAB70]" />
           Nouvelles commandes
           {newOrders.length > 0 && (
-            <span className="ml-auto rounded-full bg-[#D4AF37]/15 px-2 py-0.5 text-[10px] text-[#D4AF37]">{newOrders.length}</span>
+            <span className="ml-auto rounded-full bg-[#EDAB70]/15 px-2 py-0.5 text-[10px] text-[#EDAB70]">{newOrders.length}</span>
           )}
         </h2>
 
@@ -264,7 +265,7 @@ export default function CashierDashboard() {
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex-1">
                       <div className="flex items-center gap-3 flex-wrap">
-                        <span className="text-lg font-bold text-[#D4AF37]">{order.id}</span>
+                        <span className="text-lg font-bold text-[#EDAB70]">{order.id}</span>
                         <StatusBadge status={order.status} />
                         {order.tableNumber && (
                           <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-400 flex items-center gap-1">
@@ -289,7 +290,7 @@ export default function CashierDashboard() {
                     </div>
                     <div className="text-right">
                       <div className="text-xs text-white/25">Total</div>
-                      <div className="text-xl font-bold text-[#D4AF37]">{formatMoney(order.total)}</div>
+                      <div className="text-xl font-bold text-[#EDAB70]">{formatMoney(order.total)}</div>
                     </div>
                   </div>
                 </GlassCard>
@@ -306,14 +307,14 @@ export default function CashierDashboard() {
 
         {/* SYSTEM TABLE — occupied tables only */}
         <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold tracking-wider uppercase text-white/40">
-          <Armchair className="h-4 w-4 text-[#D4AF37]" />
+          <Armchair className="h-4 w-4 text-[#EDAB70]" />
           System Table
           {occupiedTables.length > 0 && (
             <span className="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] text-emerald-400">{occupiedTables.length}</span>
           )}
           <button
             onClick={() => setPickTableOpen(true)}
-            className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/[0.08] px-3 py-1.5 text-[11px] font-semibold text-[#D4AF37] hover:bg-[#D4AF37]/[0.16] transition-colors normal-case tracking-normal"
+            className="ml-auto inline-flex items-center gap-1.5 rounded-xl border border-[#EDAB70]/30 bg-[#EDAB70]/[0.08] px-3 py-1.5 text-[11px] font-semibold text-[#EDAB70] hover:bg-[#EDAB70]/[0.16] transition-colors normal-case tracking-normal"
             title="Créer une commande pour une nouvelle table"
           >
             <Plus className="h-3.5 w-3.5" /> Nouvelle table
@@ -330,16 +331,16 @@ export default function CashierDashboard() {
                 onClick={() => setDetailTable(num)}
                 className={`relative flex aspect-square flex-col items-center justify-center rounded-2xl border p-2 text-center transition-all active:scale-[0.97] ${
                   paid
-                    ? 'border-[#D4AF37]/40 bg-[#D4AF37]/[0.08] hover:bg-[#D4AF37]/[0.14]'
+                    ? 'border-[#EDAB70]/40 bg-[#EDAB70]/[0.08] hover:bg-[#EDAB70]/[0.14]'
                     : 'border-emerald-500/30 bg-emerald-500/[0.08] hover:bg-emerald-500/[0.14]'
                 }`}
                 title={`Table ${num} — ${occupant.id}. Tap for details.`}
               >
-                <Armchair className={`h-6 w-6 ${paid ? 'text-[#D4AF37]' : 'text-emerald-400'}`} />
-                <span className={`mt-1 text-sm font-bold ${paid ? 'text-[#D4AF37]' : 'text-emerald-300'}`}>{num}</span>
+                <Armchair className={`h-6 w-6 ${paid ? 'text-[#EDAB70]' : 'text-emerald-400'}`} />
+                <span className={`mt-1 text-sm font-bold ${paid ? 'text-[#EDAB70]' : 'text-emerald-300'}`}>{num}</span>
                 <span className="mt-0.5 text-[9px] text-white/50">{formatMoney(occupant.total)}</span>
                 <span className={`mt-0.5 rounded-full px-1.5 text-[8px] font-bold uppercase tracking-wider ${
-                  paid ? 'bg-[#D4AF37]/20 text-[#D4AF37]' : 'text-emerald-400/70'
+                  paid ? 'bg-[#EDAB70]/20 text-[#EDAB70]' : 'text-emerald-400/70'
                 }`}>
                   {paid ? '✓ Payée' : 'Occupée'}
                 </span>
@@ -353,7 +354,7 @@ export default function CashierDashboard() {
               <p className="mt-3 text-sm">Aucune table occupée.</p>
               <button
                 onClick={() => setPickTableOpen(true)}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/[0.08] px-4 py-2 text-xs font-semibold text-[#D4AF37] hover:bg-[#D4AF37]/[0.16]"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-[#EDAB70]/30 bg-[#EDAB70]/[0.08] px-4 py-2 text-xs font-semibold text-[#EDAB70] hover:bg-[#EDAB70]/[0.16]"
               >
                 <Plus className="h-3.5 w-3.5" /> Nouvelle table
               </button>
@@ -372,10 +373,10 @@ export default function CashierDashboard() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="fixed inset-0 z-[9998] bg-black/70 backdrop-blur-sm" onClick={() => setPickTableOpen(false)} />
             <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-              className="fixed left-1/2 top-1/2 z-[9999] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-[#0E1A16] border border-white/[0.08] shadow-2xl">
+              className="fixed left-1/2 top-1/2 z-[9999] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-[#201A17] border border-white/[0.08] shadow-2xl">
               <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15"><Plus className="h-5 w-5 text-[#D4AF37]" /></div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDAB70]/15"><Plus className="h-5 w-5 text-[#EDAB70]" /></div>
                   <div>
                     <h2 className="text-lg font-bold">Choisir une table libre</h2>
                     <p className="text-xs text-white/40">Pour une nouvelle commande</p>
@@ -394,7 +395,7 @@ export default function CashierDashboard() {
                       className={`flex aspect-square flex-col items-center justify-center rounded-2xl border p-2 text-center transition-all active:scale-[0.97] ${
                         busy
                           ? 'border-white/[0.05] bg-white/[0.01] text-white/15 cursor-not-allowed'
-                          : 'border-[#D4AF37]/30 bg-[#D4AF37]/[0.06] text-[#D4AF37] hover:bg-[#D4AF37]/[0.16]'
+                          : 'border-[#EDAB70]/30 bg-[#EDAB70]/[0.06] text-[#EDAB70] hover:bg-[#EDAB70]/[0.16]'
                       }`}
                       title={busy ? `Table ${num} occupée` : `Table ${num} libre`}
                     >
@@ -420,10 +421,10 @@ export default function CashierDashboard() {
               className="fixed inset-0 z-[9998] bg-black/70 backdrop-blur-sm" onClick={() => setNewOrderTable(null)} />
             <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 240 }}
-              className="fixed inset-x-0 bottom-0 z-[9999] max-h-[92vh] rounded-t-3xl bg-[#0E1A16] border-t border-white/[0.08] shadow-2xl flex flex-col">
+              className="fixed inset-x-0 bottom-0 z-[9999] max-h-[92vh] rounded-t-3xl bg-[#201A17] border-t border-white/[0.08] shadow-2xl flex flex-col">
               <div className="flex items-center justify-between p-5 border-b border-white/[0.06] flex-shrink-0">
                 <div className="flex items-center gap-2.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15"><Armchair className="h-5 w-5 text-[#D4AF37]" /></div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDAB70]/15"><Armchair className="h-5 w-5 text-[#EDAB70]" /></div>
                   <div>
                     <h2 className="text-lg font-bold">Nouvelle commande · Table {newOrderTable}</h2>
                     <p className="text-xs text-white/40">Choisir les articles</p>
@@ -440,7 +441,7 @@ export default function CashierDashboard() {
                     value={builderSearch}
                     onChange={(e) => setBuilderSearch(e.target.value)}
                     placeholder="Rechercher un produit..."
-                    className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] py-3 pl-11 pr-4 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50 transition-colors"
+                    className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] py-3 pl-11 pr-4 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EDAB70]/50 transition-colors"
                   />
                 </div>
               </div>
@@ -450,18 +451,18 @@ export default function CashierDashboard() {
                   const inCart = cart.find((i) => i.productId === p.id);
                   return (
                     <button key={p.id} onClick={() => addToCart(p)}
-                      className="group relative flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3 text-left transition-all hover:border-[#D4AF37]/40 hover:bg-[#D4AF37]/[0.05] active:scale-[0.98]">
-                      <div className="mb-2 flex h-20 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#D4AF37]/10 to-amber-600/5">
-                        {p.image ? (
-                          <img src={p.image} alt={p.name} className="h-full w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-110" />
+                      className="group relative flex flex-col rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3 text-left transition-all hover:border-[#EDAB70]/40 hover:bg-[#EDAB70]/[0.05] active:scale-[0.98]">
+                      <div className="mb-2 flex h-20 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#EDAB70]/10 to-[#D0824F]/5">
+                        {photo(p) ? (
+                          <img src={photo(p)} alt={p.name} className="h-full w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-110" />
                         ) : (
-                          <CategoryIcon category={p.category} className="h-9 w-9 text-[#D4AF37]/70 group-hover:text-[#D4AF37] transition-colors" strokeWidth={1.1} />
+                          <CategoryIcon category={p.category} className="h-9 w-9 text-[#EDAB70]/70 group-hover:text-[#EDAB70] transition-colors" strokeWidth={1.1} />
                         )}
                       </div>
                       <span className="text-sm font-semibold leading-tight line-clamp-2">{p.name}</span>
-                      <span className="mt-1 text-xs text-[#D4AF37] font-bold">{formatMoney(p.price)}</span>
+                      <span className="mt-1 text-xs text-[#EDAB70] font-bold">{formatMoney(p.price)}</span>
                       {inCart && (
-                        <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#D4AF37] text-xs font-bold text-black shadow-lg">{inCart.quantity}</span>
+                        <span className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-[#EDAB70] text-xs font-bold text-black shadow-lg">{inCart.quantity}</span>
                       )}
                     </button>
                   );
@@ -485,7 +486,7 @@ export default function CashierDashboard() {
                           <button onClick={() => decFromCart(i.productId)} className="rounded-lg bg-white/[0.05] p-1 hover:bg-white/[0.1]"><Minus className="h-3.5 w-3.5" /></button>
                           <span className="w-5 text-center font-semibold">{i.quantity}</span>
                           <button onClick={() => addToCart(products.find((p) => p.id === i.productId)!)} className="rounded-lg bg-white/[0.05] p-1 hover:bg-white/[0.1]"><Plus className="h-3.5 w-3.5" /></button>
-                          <span className="w-16 text-right text-[#D4AF37] font-semibold">{(i.price * i.quantity).toFixed(2)}</span>
+                          <span className="w-16 text-right text-[#EDAB70] font-semibold">{(i.price * i.quantity).toFixed(2)}</span>
                           <button onClick={() => setCart((prev) => prev.filter((c) => c.productId !== i.productId))} className="rounded-lg p-1 text-red-400/70 hover:bg-red-500/10 hover:text-red-400"><Trash2 className="h-3.5 w-3.5" /></button>
                         </div>
                       </div>
@@ -493,10 +494,10 @@ export default function CashierDashboard() {
                   </div>
                 )}
                 <input value={builderNote} onChange={(e) => setBuilderNote(e.target.value)} placeholder="Note (ex: sans sucre, extra chaud...)"
-                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50" />
+                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-3 py-2.5 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EDAB70]/50" />
                 <div className="flex items-center justify-between">
                   <div className="text-sm text-white/50">{cartCount} article{cartCount !== 1 ? 's' : ''}</div>
-                  <div className="text-lg font-bold text-[#D4AF37]">{formatMoney(cartTotal)}</div>
+                  <div className="text-lg font-bold text-[#EDAB70]">{formatMoney(cartTotal)}</div>
                 </div>
                 <GoldButton onClick={submitNewOrder} disabled={cart.length === 0} className="w-full justify-center">
                   <ShoppingCart className="h-4 w-4" /> Envoyer la commande
@@ -516,7 +517,7 @@ export default function CashierDashboard() {
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="fixed inset-0 z-[9998] bg-black/70 backdrop-blur-sm" onClick={() => setDetailTable(null)} />
             <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-              className="fixed left-1/2 top-1/2 z-[9999] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-[#0E1A16] border border-white/[0.08] shadow-2xl">
+              className="fixed left-1/2 top-1/2 z-[9999] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-3xl bg-[#201A17] border border-white/[0.08] shadow-2xl">
               <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/15"><Armchair className="h-5 w-5 text-emerald-400" /></div>
@@ -543,19 +544,19 @@ export default function CashierDashboard() {
                 )}
                 <div className="flex items-center justify-between border-t border-white/[0.06] pt-3">
                   <span className="text-sm font-semibold text-white/60">Total</span>
-                  <span className="text-2xl font-bold text-[#D4AF37]">{formatMoney(detailOrder.total)}</span>
+                  <span className="text-2xl font-bold text-[#EDAB70]">{formatMoney(detailOrder.total)}</span>
                 </div>
               </div>
 
               <div className="p-5 pt-0">
                 {detailOrder.status === 'Paid' ? (
                   <>
-                    <div className="mb-3 flex items-center justify-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/[0.08] py-2.5 text-sm font-bold text-[#D4AF37]">
+                    <div className="mb-3 flex items-center justify-center gap-2 rounded-xl border border-[#EDAB70]/30 bg-[#EDAB70]/[0.08] py-2.5 text-sm font-bold text-[#EDAB70]">
                       <Check className="h-4 w-4" /> Payée
                     </div>
                     <button
                       onClick={() => clearTable(detailTable!)}
-                      className="w-full rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black hover:bg-amber-400 transition-colors active:scale-[0.98]"
+                      className="w-full rounded-xl bg-[#EDAB70] py-3 text-sm font-bold text-black hover:bg-amber-400 transition-colors active:scale-[0.98]"
                     >
                       Libérer la table
                     </button>
@@ -587,10 +588,10 @@ export default function CashierDashboard() {
               className="fixed inset-0 z-[9998] bg-black/70 backdrop-blur-sm" onClick={() => setChatOpen(false)} />
             <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#0E1A16] border-l border-white/[0.06] shadow-2xl flex flex-col">
-              <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#0B1512] flex-shrink-0">
+              className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#201A17] border-l border-white/[0.06] shadow-2xl flex flex-col">
+              <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#15110F] flex-shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15 flex-shrink-0"><Coffee className="h-5 w-5 text-[#D4AF37]" /></div>
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDAB70]/15 flex-shrink-0"><Coffee className="h-5 w-5 text-[#EDAB70]" /></div>
                   <div className="min-w-0">
                     <h2 className="text-lg font-bold">Chat avec le barista</h2>
                     <p className="text-xs text-white/40">Communication directe cuisine ↔ service</p>
