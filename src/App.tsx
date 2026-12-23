@@ -26,13 +26,13 @@ const ShiftReport = lazy(() => import('@/pages/staff/ShiftReport'));
 
 function PageLoader() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0B1512]">
+    <div className="flex min-h-screen items-center justify-center bg-[#15110F]">
       <div className="flex flex-col items-center gap-4">
         <div className="flex gap-1.5">
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="h-1.5 rounded-full bg-gradient-to-r from-[#D4AF37] to-amber-400 animate-pulse"
+              className="h-1.5 rounded-full bg-gradient-to-r from-[#EFAC71] to-amber-400 animate-pulse"
               style={{
                 width: '24px',
                 animationDelay: `${i * 0.15}s`,

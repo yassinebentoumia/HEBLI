@@ -104,12 +104,12 @@ export default function SyncSetup() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md rounded-3xl border border-white/[0.08] bg-[#0E1A16] p-6"
+              className="w-full max-w-md rounded-3xl border border-white/[0.08] bg-[#1C1612] p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <Wifi className="h-5 w-5 text-[#D4AF37]" />
+                  <Wifi className="h-5 w-5 text-[#EFAC71]" />
                   <h3 className="text-lg font-bold">Multi-Device Sync</h3>
                 </div>
                 <button onClick={() => setOpen(false)} className="rounded-lg p-1 text-white/30 hover:text-white">
@@ -128,7 +128,7 @@ export default function SyncSetup() {
                     </div>
                     <div className="text-xs text-white/40 mb-2">Your Café Code:</div>
                     <div className="flex items-center gap-2 mb-3">
-                      <code className="flex-1 rounded-xl bg-black/40 px-3 py-2.5 text-sm font-mono text-[#D4AF37] break-all">
+                      <code className="flex-1 rounded-xl bg-black/40 px-3 py-2.5 text-sm font-mono text-[#EFAC71] break-all">
                         {code}
                       </code>
                       <button
@@ -146,7 +146,7 @@ export default function SyncSetup() {
                       </code>
                       <button
                         onClick={copyLink}
-                        className="rounded-xl bg-[#D4AF37]/10 border border-[#D4AF37]/30 p-2.5 text-[#D4AF37] hover:bg-[#D4AF37]/20 transition-colors flex-shrink-0"
+                        className="rounded-xl bg-[#EFAC71]/10 border border-[#EFAC71]/30 p-2.5 text-[#EFAC71] hover:bg-[#EFAC71]/20 transition-colors flex-shrink-0"
                         title="Copy share link"
                       >
                         {linkCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -169,7 +169,7 @@ export default function SyncSetup() {
                     <button
                       onClick={handleCreate}
                       disabled={loading}
-                      className="w-full rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black hover:bg-amber-400 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
+                      className="w-full rounded-xl bg-[#EFAC71] py-3 text-sm font-bold text-black hover:bg-amber-400 disabled:opacity-50 transition-colors flex items-center justify-center gap-2"
                     >
                       {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Cloud className="h-4 w-4" />}
                       Create Café & Get Code
@@ -193,7 +193,7 @@ export default function SyncSetup() {
                         onChange={(e) => setJoinCode(e.target.value)}
                         onKeyDown={(e) => e.key === 'Enter' && handleJoin()}
                         placeholder="Paste Café Code..."
-                        className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50"
+                        className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EFAC71]/50"
                       />
                       <button
                         onClick={handleJoin}

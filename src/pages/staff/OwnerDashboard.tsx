@@ -107,7 +107,7 @@ import CategoryIcon from '@/components/CategoryIcon';
 import { getPlatformStress, downloadPlatformBackup, resetPlatformData, type PlatformStress } from '@/utils/api';
 
 function CategoryIconPreview({ name }: { name: string }) {
-  return <CategoryIcon category={name || 'Coffee'} className="h-6 w-6 text-[#D4AF37]" strokeWidth={1.4} />;
+  return <CategoryIcon category={name || 'Coffee'} className="h-6 w-6 text-[#EFAC71]" strokeWidth={1.4} />;
 }
 import ChatPanel from '@/components/ChatPanel';
 import type {
@@ -130,7 +130,7 @@ import type {
   DaySchedule,
 } from '@/types';
 
-const COLORS = ['#D4AF37', '#F59E0B', '#F97316', '#EF4444', '#8B5CF6', '#06B6D4', '#10B981', '#EC4899'];
+const COLORS = ['#EFAC71', '#F59E0B', '#F97316', '#EF4444', '#8B5CF6', '#06B6D4', '#10B981', '#EC4899'];
 
 type Tab = 'dashboard' | 'products' | 'categories' | 'staff' | 'inventory' | 'orders' | 'invoices' | 'reports' | 'analytics' | 'assistant' | 'chat' | 'tickets' | 'logs' | 'settings' | 'loyalty';
 
@@ -185,15 +185,15 @@ export default function OwnerDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B1512] text-white">
+    <div className="min-h-screen bg-[#15110F] text-white">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B1512]/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#15110F]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center gap-2 sm:gap-4 px-3 sm:px-4 py-3 flex-wrap">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <HebliMark className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0" />
             <div className="min-w-0">
               <h1 className="text-base sm:text-lg font-bold tracking-tight truncate">
-                <span className="text-[#D4AF37] tracking-[0.15em]">HEBLI</span> <span className="hidden sm:inline">Owner</span>
+                <span className="text-[#EFAC71] tracking-[0.15em]">HEBLI</span> <span className="hidden sm:inline">Owner</span>
               </h1>
               <p className="text-[9px] sm:text-[10px] text-white/35 truncate tracking-[0.2em] uppercase">Coffee × Working Space</p>
             </div>
@@ -212,7 +212,7 @@ export default function OwnerDashboard() {
               onClick={() => setActiveTab(tab.key)}
               className={`flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium tracking-wider uppercase whitespace-nowrap transition-all ${
                 activeTab === tab.key
-                  ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30'
+                  ? 'bg-[#EFAC71]/15 text-[#EFAC71] border border-[#EFAC71]/30'
                   : 'text-white/40 hover:text-white/70 hover:bg-white/[0.03]'
               }`}
             >
@@ -260,7 +260,7 @@ function OverviewTab() {
             onClick={() => setPeriod(p)}
             className={`rounded-xl px-4 py-2 text-xs font-medium tracking-wider uppercase transition-all ${
               period === p
-                ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30'
+                ? 'bg-[#EFAC71]/15 text-[#EFAC71] border border-[#EFAC71]/30'
                 : 'border border-white/[0.06] text-white/40 hover:text-white/70'
             }`}
           >
@@ -336,18 +336,18 @@ function OverviewTab() {
             <AreaChart data={analytics.revenueByDay}>
               <defs>
                 <linearGradient id="revGrad" x1={0} y1={0} x2={0} y2={1}>
-                  <stop offset="0%" stopColor="#D4AF37" stopOpacity={0.3} />
-                  <stop offset="100%" stopColor="#D4AF37" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#EFAC71" stopOpacity={0.3} />
+                  <stop offset="100%" stopColor="#EFAC71" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid stroke="rgba(255,255,255,0.04)" />
               <XAxis dataKey="date" tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v} ${getCurrency()}`} />
               <Tooltip
-                contentStyle={{ background: '#12211C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }}
+                contentStyle={{ background: '#201A17', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }}
                 formatter={(value: any) => [`${formatMoney(Number(value))}`, 'Revenue']}
               />
-              <Area type="monotone" dataKey="revenue" stroke="#D4AF37" strokeWidth={2} fill="url(#revGrad)" />
+              <Area type="monotone" dataKey="revenue" stroke="#EFAC71" strokeWidth={2} fill="url(#revGrad)" />
             </AreaChart>
           </ResponsiveContainer>
         ) : (
@@ -363,12 +363,12 @@ function OverviewTab() {
             <div className="space-y-3">
               {analytics.bestSellingProducts.slice(0, 5).map((p, i) => (
                 <div key={p.name} className="flex items-center gap-3">
-                  <span className="text-lg font-bold text-[#D4AF37]/50 w-6">{i + 1}</span>
+                  <span className="text-lg font-bold text-[#EFAC71]/50 w-6">{i + 1}</span>
                   <div className="flex-1">
                     <div className="text-sm font-medium">{p.name}</div>
                     <div className="text-xs text-white/30">{p.count} sold</div>
                   </div>
-                  <span className="text-sm font-semibold text-[#D4AF37]">{formatMoney(p.revenue)}</span>
+                  <span className="text-sm font-semibold text-[#EFAC71]">{formatMoney(p.revenue)}</span>
                 </div>
               ))}
             </div>
@@ -384,7 +384,7 @@ function OverviewTab() {
               {recentOrders.map((o) => (
                 <div key={o.id} className="flex items-center justify-between rounded-xl border border-white/[0.04] p-3">
                   <div>
-                    <div className="text-sm font-medium text-[#D4AF37]">{o.id}</div>
+                    <div className="text-sm font-medium text-[#EFAC71]">{o.id}</div>
                     <div className="text-xs text-white/40">{o.clientName} • {new Date(o.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
                   </div>
                   <div className="flex items-center gap-3">
@@ -540,9 +540,9 @@ function ProductsTab() {
             onChange={(e) => setFilterCat(e.target.value)}
             className="rounded-xl border border-white/[0.08] bg-white/[0.03] py-2 px-4 text-sm text-white/70 outline-none"
           >
-            <option value="All" className="bg-[#12211C]">All Categories</option>
+            <option value="All" className="bg-[#201A17]">All Categories</option>
             {getCategories().map((c) => (
-              <option key={c.id} value={c.name} className="bg-[#12211C]">{c.name}</option>
+              <option key={c.id} value={c.name} className="bg-[#201A17]">{c.name}</option>
             ))}
           </select>
         </div>
@@ -569,11 +569,11 @@ function ProductsTab() {
                   </button>
                 </div>
               </div>
-              <div className="mb-2 text-[10px] font-medium tracking-wider text-[#D4AF37] uppercase">{p.category}</div>
+              <div className="mb-2 text-[10px] font-medium tracking-wider text-[#EFAC71] uppercase">{p.category}</div>
               <h3 className="font-semibold">{p.name}</h3>
               <p className="mt-1 text-xs text-white/40 line-clamp-2">{p.description}</p>
               <div className="mt-3 flex items-center justify-between">
-                <span className="text-lg font-bold text-[#D4AF37]">{formatMoney(p.price)}</span>
+                <span className="text-lg font-bold text-[#EFAC71]">{formatMoney(p.price)}</span>
                 <button
                   onClick={() => toggleActive(p.id, p.name, p.active)}
                   className={`text-xs rounded-lg px-3 py-1 transition-colors ${p.active ? 'bg-red-500/10 text-red-400 hover:bg-red-500/20' : 'bg-green-500/10 text-green-400 hover:bg-green-500/20'}`}
@@ -600,7 +600,7 @@ function ProductsTab() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#12211C] p-6"
+              className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#201A17] p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-6">
@@ -619,7 +619,7 @@ function ProductsTab() {
                   className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white/70 outline-none"
                 >
                   {getCategories().map((c) => (
-                    <option key={c.id} value={c.name} className="bg-[#12211C]">{c.name}</option>
+                    <option key={c.id} value={c.name} className="bg-[#201A17]">{c.name}</option>
                   ))}
                 </select>
                 <textarea placeholder="Description" value={form.description}
@@ -636,8 +636,8 @@ function ProductsTab() {
                 />
 
                 {/* Supplements / add-ons */}
-                <div className="rounded-xl border border-[#D4AF37]/15 bg-[#D4AF37]/[0.04] p-3">
-                  <div className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#D4AF37]/80">
+                <div className="rounded-xl border border-[#EFAC71]/15 bg-[#EFAC71]/[0.04] p-3">
+                  <div className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-[#EFAC71]/80">
                     Suppléments (options payantes)
                   </div>
                   {supps.length > 0 && (
@@ -646,7 +646,7 @@ function ProductsTab() {
                         <div key={sp.id} className="flex items-center justify-between rounded-lg bg-black/20 px-3 py-1.5 text-sm">
                           <span className="text-white/80">{sp.name}</span>
                           <span className="flex items-center gap-2">
-                            <span className="text-[#D4AF37] font-semibold">+ {formatMoney(sp.price)}</span>
+                            <span className="text-[#EFAC71] font-semibold">+ {formatMoney(sp.price)}</span>
                             <button onClick={() => removeSupp(sp.id)} className="text-white/30 hover:text-red-400"><Trash2 className="h-3.5 w-3.5" /></button>
                           </span>
                         </div>
@@ -656,11 +656,11 @@ function ProductsTab() {
                   <div className="flex gap-2">
                     <input type="text" placeholder="Nom (ex: Extra shot)" value={suppDraft.name}
                       onChange={(e) => setSuppDraft({ ...suppDraft, name: e.target.value })}
-                      className="flex-1 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-xs text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/40" />
+                      className="flex-1 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-xs text-white placeholder:text-white/20 outline-none focus:border-[#EFAC71]/40" />
                     <input type="number" step="0.01" min="0" placeholder="Prix" value={suppDraft.price}
                       onChange={(e) => setSuppDraft({ ...suppDraft, price: e.target.value })}
-                      className="w-20 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-xs text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/40" />
-                    <button onClick={addSupp} className="rounded-lg bg-[#D4AF37] px-3 py-1.5 text-[11px] font-bold text-black hover:bg-amber-400">+ Ajouter</button>
+                      className="w-20 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-xs text-white placeholder:text-white/20 outline-none focus:border-[#EFAC71]/40" />
+                    <button onClick={addSupp} className="rounded-lg bg-[#EFAC71] px-3 py-1.5 text-[11px] font-bold text-black hover:bg-amber-400">+ Ajouter</button>
                   </div>
                 </div>
               </div>
@@ -743,8 +743,8 @@ function CategoriesTab() {
           <motion.div key={cat.id} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.03 }}>
             <GlassCard>
               <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D4AF37]/10">
-                  <CategoryIcon category={cat.name} className="h-7 w-7 text-[#D4AF37]" strokeWidth={1.4} />
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EFAC71]/10">
+                  <CategoryIcon category={cat.name} className="h-7 w-7 text-[#EFAC71]" strokeWidth={1.4} />
                 </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-white">{cat.name}</h3>
@@ -783,7 +783,7 @@ function CategoriesTab() {
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#12211C] p-6"
+              className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#201A17] p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-6">
@@ -798,7 +798,7 @@ function CategoriesTab() {
                 <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
                   <div className="text-xs text-white/40 mb-2">Auto-selected icon (based on the category name)</div>
                   <div className="flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#D4AF37]/15">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFAC71]/15">
                       <CategoryIconPreview name={form.name} />
                     </div>
                     <div className="text-[11px] text-white/40 leading-snug">
@@ -961,12 +961,12 @@ function StaffTab() {
                 {/* Header — name, role title, status */}
                 <div className="flex items-start justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#D4AF37]/10 text-lg font-bold text-[#D4AF37]">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EFAC71]/10 text-lg font-bold text-[#EFAC71]">
                       {s.name.charAt(0)}
                     </div>
                     <div className="min-w-0">
                       <h3 className="font-semibold truncate">{s.name}</h3>
-                      <p className="text-[11px] text-[#D4AF37]/80 font-semibold tracking-wider uppercase">{title}</p>
+                      <p className="text-[11px] text-[#EFAC71]/80 font-semibold tracking-wider uppercase">{title}</p>
                       <p className="text-[10px] text-white/30">{s.role} · PIN {s.pin}</p>
                     </div>
                   </div>
@@ -993,7 +993,7 @@ function StaffTab() {
                         className="hover:scale-110 transition-transform"
                         title={`Set ${n} star${n > 1 ? 's' : ''}`}
                       >
-                        <Star className={`h-4 w-4 ${n <= stars ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-white/15 hover:text-white/40'}`} />
+                        <Star className={`h-4 w-4 ${n <= stars ? 'fill-[#EFAC71] text-[#EFAC71]' : 'text-white/15 hover:text-white/40'}`} />
                       </button>
                     ))}
                   </div>
@@ -1019,8 +1019,8 @@ function StaffTab() {
                 </div>
 
                 {/* Salary input + computed pay */}
-                <div className="mt-3 rounded-xl border border-[#D4AF37]/15 bg-[#D4AF37]/[0.04] p-3 space-y-2">
-                  <div className="text-[10px] uppercase tracking-wider text-[#D4AF37]/80 flex items-center gap-1">
+                <div className="mt-3 rounded-xl border border-[#EFAC71]/15 bg-[#EFAC71]/[0.04] p-3 space-y-2">
+                  <div className="text-[10px] uppercase tracking-wider text-[#EFAC71]/80 flex items-center gap-1">
                     <DollarSign className="h-2.5 w-2.5" /> Salary per minute (DT)
                   </div>
                   <div className="flex gap-2">
@@ -1031,12 +1031,12 @@ function StaffTab() {
                       placeholder="e.g. 0.05"
                       value={draft !== undefined ? draft : (perMin > 0 ? String(perMin) : '')}
                       onChange={(e) => setSalaryDrafts((d) => ({ ...d, [s.id]: e.target.value }))}
-                      className="flex-1 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-xs text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/40"
+                      className="flex-1 rounded-lg border border-white/[0.08] bg-black/30 px-2.5 py-1.5 text-xs text-white placeholder:text-white/20 outline-none focus:border-[#EFAC71]/40"
                     />
                     <button
                       onClick={() => saveSalary(s.id, s.name)}
                       disabled={draft === undefined}
-                      className="rounded-lg bg-[#D4AF37] px-3 py-1.5 text-[11px] font-bold text-black hover:bg-amber-400 disabled:opacity-30 transition-colors"
+                      className="rounded-lg bg-[#EFAC71] px-3 py-1.5 text-[11px] font-bold text-black hover:bg-amber-400 disabled:opacity-30 transition-colors"
                     >
                       Save
                     </button>
@@ -1059,7 +1059,7 @@ function StaffTab() {
 
                 {/* Actions */}
                 <div className="mt-4 grid grid-cols-3 gap-2">
-                  <button onClick={() => setNotifTarget(s)} className="rounded-lg border border-[#D4AF37]/20 bg-[#D4AF37]/5 py-1.5 text-xs text-[#D4AF37] hover:bg-[#D4AF37]/10 transition-colors flex items-center justify-center gap-1">
+                  <button onClick={() => setNotifTarget(s)} className="rounded-lg border border-[#EFAC71]/20 bg-[#EFAC71]/5 py-1.5 text-xs text-[#EFAC71] hover:bg-[#EFAC71]/10 transition-colors flex items-center justify-center gap-1">
                     <Bell className="h-3 w-3" /> Notify
                   </button>
                   <button onClick={() => setChatStaff(s)} className="rounded-lg border border-white/[0.08] py-1.5 text-xs text-white/60 hover:text-white hover:border-white/20 transition-colors flex items-center justify-center gap-1">
@@ -1099,7 +1099,7 @@ function StaffTab() {
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#12211C] p-6"
+              className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#201A17] p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-6">
@@ -1115,7 +1115,7 @@ function StaffTab() {
                   onChange={(e) => setForm({ ...form, role: e.target.value as StaffRole })}
                   className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white/70 outline-none"
                 >
-                  {staffRoles.map((r) => <option key={r} value={r} className="bg-[#12211C]">{r}</option>)}
+                  {staffRoles.map((r) => <option key={r} value={r} className="bg-[#201A17]">{r}</option>)}
                 </select>
                 <input type="text" placeholder="PIN (4 digits)" value={form.pin}
                   onChange={(e) => setForm({ ...form, pin: e.target.value.replace(/\D/g, '').slice(0, 4) })}
@@ -1147,11 +1147,11 @@ function StaffTab() {
             >
               <motion.div
                 initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-                className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#12211C] p-6"
+                className="w-full max-w-md rounded-2xl border border-white/[0.08] bg-[#201A17] p-6"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-bold flex items-center gap-2"><Bell className="h-5 w-5 text-[#D4AF37]" /> Notify {notifTarget.name}</h3>
+                  <h3 className="text-lg font-bold flex items-center gap-2"><Bell className="h-5 w-5 text-[#EFAC71]" /> Notify {notifTarget.name}</h3>
                   <button onClick={() => setNotifTarget(null)} className="rounded-lg p-1 text-white/30 hover:text-white"><X className="h-5 w-5" /></button>
                 </div>
                 <textarea
@@ -1183,12 +1183,12 @@ function StaffTab() {
               <motion.div
                 initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#0E1A16] border-l border-white/[0.06] shadow-2xl flex flex-col"
+                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#1C1612] border-l border-white/[0.06] shadow-2xl flex flex-col"
               >
-                <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#0B1512] flex-shrink-0">
+                <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#15110F] flex-shrink-0">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15">
-                      <MessageCircle className="h-5 w-5 text-[#D4AF37]" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFAC71]/15">
+                      <MessageCircle className="h-5 w-5 text-[#EFAC71]" />
                     </div>
                     <div>
                       <h2 className="text-lg font-bold">{chatStaff.name}</h2>
@@ -1248,12 +1248,12 @@ function ScheduleEditor({ staff, onClose, onSaved }: { staff: Staff; onClose: ()
     <div className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" onClick={onClose}>
       <motion.div
         initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
-        className="w-full max-w-lg rounded-2xl border border-white/[0.08] bg-[#12211C] p-6 max-h-[90vh] overflow-y-auto"
+        className="w-full max-w-lg rounded-2xl border border-white/[0.08] bg-[#201A17] p-6 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15"><CalendarDays className="h-5 w-5 text-[#D4AF37]" /></div>
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFAC71]/15"><CalendarDays className="h-5 w-5 text-[#EFAC71]" /></div>
             <div>
               <h3 className="text-lg font-bold">Horaires · {staff.name}</h3>
               <p className="text-xs text-white/40">Lundi → Dimanche · {weeklyStr} / semaine</p>
@@ -1266,23 +1266,23 @@ function ScheduleEditor({ staff, onClose, onSaved }: { staff: Staff; onClose: ()
           {WEEK_DAYS.map((d) => {
             const day = week[d.key];
             return (
-              <div key={d.key} className={`rounded-xl border p-3 ${day.working ? 'border-[#D4AF37]/20 bg-[#D4AF37]/[0.04]' : 'border-white/[0.05] bg-white/[0.02]'}`}>
+              <div key={d.key} className={`rounded-xl border p-3 ${day.working ? 'border-[#EFAC71]/20 bg-[#EFAC71]/[0.04]' : 'border-white/[0.05] bg-white/[0.02]'}`}>
                 <div className="flex items-center justify-between gap-3">
                   <span className="w-24 text-sm font-semibold">{d.labelFr}</span>
                   {day.working ? (
                     <div className="flex flex-1 items-center justify-end gap-2">
                       <input type="time" value={day.start} onChange={(e) => setDay(d.key, { start: e.target.value })}
-                        className="rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-xs text-white outline-none focus:border-[#D4AF37]/40" />
+                        className="rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-xs text-white outline-none focus:border-[#EFAC71]/40" />
                       <span className="text-white/30">–</span>
                       <input type="time" value={day.end} onChange={(e) => setDay(d.key, { end: e.target.value })}
-                        className="rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-xs text-white outline-none focus:border-[#D4AF37]/40" />
+                        className="rounded-lg border border-white/[0.08] bg-black/30 px-2 py-1.5 text-xs text-white outline-none focus:border-[#EFAC71]/40" />
                     </div>
                   ) : (
                     <span className="flex-1 text-right text-xs uppercase tracking-wider text-white/25">Repos</span>
                   )}
                   <button
                     onClick={() => setDay(d.key, { working: !day.working })}
-                    className={`relative h-6 w-11 flex-shrink-0 rounded-full transition-colors ${day.working ? 'bg-[#D4AF37]' : 'bg-white/15'}`}
+                    className={`relative h-6 w-11 flex-shrink-0 rounded-full transition-colors ${day.working ? 'bg-[#EFAC71]' : 'bg-white/15'}`}
                     title={day.working ? 'Jour travaillé' : 'Jour de repos'}
                   >
                     <span className={`absolute top-1 h-4 w-4 rounded-full bg-black transition-all ${day.working ? 'left-6' : 'left-1'}`} />
@@ -1295,7 +1295,7 @@ function ScheduleEditor({ staff, onClose, onSaved }: { staff: Staff; onClose: ()
 
         <div className="mt-5 flex gap-2">
           <button onClick={onClose} className="flex-1 rounded-xl border border-white/10 py-2.5 text-sm font-medium text-white/70 hover:bg-white/5">Annuler</button>
-          <button onClick={save} className="flex-1 rounded-xl bg-[#D4AF37] py-2.5 text-sm font-bold text-black hover:bg-amber-400">Enregistrer</button>
+          <button onClick={save} className="flex-1 rounded-xl bg-[#EFAC71] py-2.5 text-sm font-bold text-black hover:bg-amber-400">Enregistrer</button>
         </div>
       </motion.div>
     </div>,
@@ -1518,7 +1518,7 @@ function InventoryTab() {
       <div className="grid sm:grid-cols-3 gap-3">
         <GlassCard hover={false}>
           <div className="text-xs text-white/40 uppercase tracking-wider">Distinct Products</div>
-          <div className="mt-1 text-2xl font-bold text-[#D4AF37]">{groups.length}</div>
+          <div className="mt-1 text-2xl font-bold text-[#EFAC71]">{groups.length}</div>
         </GlassCard>
         <GlassCard hover={false}>
           <div className="text-xs text-white/40 uppercase tracking-wider">Total Variants (SKUs)</div>
@@ -1538,7 +1538,7 @@ function InventoryTab() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search inventory..."
-            className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-2.5 pl-11 pr-4 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#D4AF37]/50"
+            className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-2.5 pl-11 pr-4 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#EFAC71]/50"
           />
         </div>
         <div className="text-[11px] text-white/30">Inventory is auto-generated from invoices.</div>
@@ -1564,7 +1564,7 @@ function InventoryTab() {
               <button onClick={() => setOpenGroup(g)} className="w-full text-left">
                 <GlassCard className="h-full">
                   <div className="flex items-start justify-between mb-2">
-                    <span className="text-[10px] tracking-wider text-[#D4AF37] uppercase">
+                    <span className="text-[10px] tracking-wider text-[#EFAC71] uppercase">
                       {g.variants.length} variant{g.variants.length !== 1 ? 's' : ''}
                     </span>
                     <span className="text-[10px] text-white/30">{formatMoney(g.totalSpent)}</span>
@@ -1587,7 +1587,7 @@ function InventoryTab() {
                     )}
                   </div>
                   <div className="mt-3 flex items-center justify-between">
-                    <div className="text-[10px] text-[#D4AF37]/70 group-hover:text-[#D4AF37] transition-colors">
+                    <div className="text-[10px] text-[#EFAC71]/70 group-hover:text-[#EFAC71] transition-colors">
                       Tap for details →
                     </div>
                   </div>
@@ -1653,13 +1653,13 @@ function InventoryTab() {
               <motion.div
                 initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[480px] bg-[#0E1A16] border-l border-white/[0.06] shadow-2xl flex flex-col"
+                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[480px] bg-[#1C1612] border-l border-white/[0.06] shadow-2xl flex flex-col"
               >
-                <div className="flex items-start justify-between p-5 border-b border-white/[0.06] bg-[#0B1512]">
+                <div className="flex items-start justify-between p-5 border-b border-white/[0.06] bg-[#15110F]">
                   <div>
                     <h2 className="text-xl font-bold capitalize">{openGroup.displayName}</h2>
                     <p className="text-xs text-white/40 mt-0.5">
-                      <span className="font-mono text-[#D4AF37]">{openGroup.totalQty.toLocaleString(undefined, { maximumFractionDigits: 2 })} {openGroup.baseUnit}</span> total ·
+                      <span className="font-mono text-[#EFAC71]">{openGroup.totalQty.toLocaleString(undefined, { maximumFractionDigits: 2 })} {openGroup.baseUnit}</span> total ·
                       {' '}{openGroup.variants.length} variant{openGroup.variants.length !== 1 ? 's' : ''} ·
                       {' '}{formatMoney(openGroup.totalSpent)} spent
                     </p>
@@ -1686,7 +1686,7 @@ function InventoryTab() {
                             </div>
                           </div>
                           <div className="text-right">
-                            <div className="text-xl font-bold text-[#D4AF37]">
+                            <div className="text-xl font-bold text-[#EFAC71]">
                               {v.qty.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                             </div>
                             <div className="text-[10px] text-white/30">{v.unit || 'units'}</div>
@@ -1742,16 +1742,16 @@ function InventoryTab() {
               <motion.div
                 initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[480px] bg-[#0E1A16] border-l border-white/[0.06] shadow-2xl flex flex-col"
+                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[480px] bg-[#1C1612] border-l border-white/[0.06] shadow-2xl flex flex-col"
               >
-                <div className="flex items-start justify-between p-5 border-b border-white/[0.06] bg-[#0B1512]">
+                <div className="flex items-start justify-between p-5 border-b border-white/[0.06] bg-[#15110F]">
                   <div>
                     <button onClick={() => setOpenVariant(null)} className="text-[11px] text-white/40 hover:text-white mb-1 flex items-center gap-1">
                       ← Back to {openGroup?.displayName}
                     </button>
                     <h2 className="text-xl font-bold capitalize">{openVariant.name}</h2>
                     <p className="text-xs text-white/40 mt-0.5">
-                      <span className="font-mono text-[#D4AF37]">{openVariant.qty.toLocaleString(undefined, { maximumFractionDigits: 2 })} {openVariant.unit}</span> total
+                      <span className="font-mono text-[#EFAC71]">{openVariant.qty.toLocaleString(undefined, { maximumFractionDigits: 2 })} {openVariant.unit}</span> total
                       · across {openVariant.lines.length} purchase{openVariant.lines.length !== 1 ? 's' : ''}
                     </p>
                   </div>
@@ -1770,7 +1770,7 @@ function InventoryTab() {
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="rounded-full bg-[#D4AF37]/15 px-2 py-0.5 text-[10px] font-bold text-[#D4AF37] uppercase tracking-wider">
+                            <span className="rounded-full bg-[#EFAC71]/15 px-2 py-0.5 text-[10px] font-bold text-[#EFAC71] uppercase tracking-wider">
                               Bon {openVariant.lines.length - i}
                             </span>
                             <span className="text-[11px] font-mono text-white/40">{l.invoiceNumber}</span>
@@ -1784,7 +1784,7 @@ function InventoryTab() {
                             <span className="text-[10px] text-white/40 ml-1">{openVariant.unit}</span>
                           </div>
                           <div className="text-[10px] text-white/40">@ {formatMoney(l.unitPrice)}</div>
-                          <div className="text-[11px] font-semibold text-[#D4AF37]">{formatMoney((l.qty * l.unitPrice))}</div>
+                          <div className="text-[11px] font-semibold text-[#EFAC71]">{formatMoney((l.qty * l.unitPrice))}</div>
                         </div>
                       </div>
                     </div>
@@ -1808,7 +1808,7 @@ function InventoryTab() {
             >
               <motion.div
                 initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-                className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[#12211C] p-6"
+                className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[#201A17] p-6"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-start gap-3 mb-5">
@@ -1828,7 +1828,7 @@ function InventoryTab() {
 
                 <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 mb-4">
                   <div className="text-[10px] uppercase tracking-wider text-white/40">Available</div>
-                  <div className="mt-0.5 font-mono text-lg font-bold text-[#D4AF37]">
+                  <div className="mt-0.5 font-mono text-lg font-bold text-[#EFAC71]">
                     {consumeTarget.available.toLocaleString(undefined, { maximumFractionDigits: 2 })}
                     {consumeTarget.unit && <span className="ml-1 text-xs text-white/40">{consumeTarget.unit}</span>}
                   </div>
@@ -1892,7 +1892,7 @@ function AnalyticsTab() {
         {(['today', 'week', 'month', 'year'] as const).map((p) => (
           <button key={p} onClick={() => setPeriod(p)}
             className={`rounded-xl px-4 py-2 text-xs font-medium tracking-wider uppercase transition-all ${
-              period === p ? 'bg-[#D4AF37]/15 text-[#D4AF37] border border-[#D4AF37]/30' : 'border border-white/[0.06] text-white/40 hover:text-white/70'
+              period === p ? 'bg-[#EFAC71]/15 text-[#EFAC71] border border-[#EFAC71]/30' : 'border border-white/[0.06] text-white/40 hover:text-white/70'
             }`}
           >{p}</button>
         ))}
@@ -1903,7 +1903,7 @@ function AnalyticsTab() {
           { label: 'Revenue', value: `${formatMoney(analytics.totalRevenue)}`, color: 'text-green-400', icon: DollarSign },
           { label: 'Orders', value: analytics.totalOrders, color: 'text-blue-400', icon: ShoppingBag },
           { label: 'Avg Order', value: `${formatMoney(analytics.averageOrderValue)}`, color: 'text-amber-400', icon: Activity },
-          { label: 'Best Seller', value: analytics.bestSellingProducts[0]?.name || '-', color: 'text-[#D4AF37]', icon: Zap },
+          { label: 'Best Seller', value: analytics.bestSellingProducts[0]?.name || '-', color: 'text-[#EFAC71]', icon: Zap },
         ].map((stat, i) => (
           <GlassCard key={i} hover={false}>
             <div className="flex items-center gap-3">
@@ -1927,15 +1927,15 @@ function AnalyticsTab() {
             <AreaChart data={analytics.revenueByMonth}>
               <defs>
                 <linearGradient id="revGrad2" x1={0} y1={0} x2={0} y2={1}>
-                  <stop offset="0%" stopColor="#D4AF37" stopOpacity={0.3} />
-                  <stop offset="100%" stopColor="#D4AF37" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#EFAC71" stopOpacity={0.3} />
+                  <stop offset="100%" stopColor="#EFAC71" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid stroke="rgba(255,255,255,0.04)" />
               <XAxis dataKey="month" tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11 }} />
               <YAxis tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11 }} tickFormatter={(v) => `${v} ${getCurrency()}`} />
-              <Tooltip contentStyle={{ background: '#12211C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }} />
-              <Area type="monotone" dataKey="revenue" stroke="#D4AF37" strokeWidth={2} fill="url(#revGrad2)" />
+              <Tooltip contentStyle={{ background: '#201A17', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }} />
+              <Area type="monotone" dataKey="revenue" stroke="#EFAC71" strokeWidth={2} fill="url(#revGrad2)" />
             </AreaChart>
           </ResponsiveContainer>
         ) : (
@@ -1955,7 +1955,7 @@ function AnalyticsTab() {
                     <Cell key={i} fill={COLORS[i % COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip contentStyle={{ background: '#12211C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }} />
+                <Tooltip contentStyle={{ background: '#201A17', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }} />
               </RPieChart>
             </ResponsiveContainer>
           ) : (
@@ -1969,12 +1969,12 @@ function AnalyticsTab() {
             <div className="space-y-2">
               {analytics.bestSellingProducts.slice(0, 8).map((p, i) => (
                 <div key={p.name} className="flex items-center gap-3 rounded-xl border border-white/[0.04] p-3">
-                  <span className="text-lg font-bold text-[#D4AF37]/50 w-6">{i + 1}</span>
+                  <span className="text-lg font-bold text-[#EFAC71]/50 w-6">{i + 1}</span>
                   <div className="flex-1">
                     <div className="text-sm font-medium">{p.name}</div>
                     <div className="text-xs text-white/30">{p.count} sold</div>
                   </div>
-                  <span className="text-sm font-semibold text-[#D4AF37]">{formatMoney(p.revenue)}</span>
+                  <span className="text-sm font-semibold text-[#EFAC71]">{formatMoney(p.revenue)}</span>
                 </div>
               ))}
             </div>
@@ -1993,8 +1993,8 @@ function AnalyticsTab() {
               <CartesianGrid stroke="rgba(255,255,255,0.04)" />
               <XAxis dataKey="hour" tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11 }} tickFormatter={(h) => `${h}:00`} />
               <YAxis tick={{ fill: 'rgba(255,255,255,0.3)', fontSize: 11 }} />
-              <Tooltip contentStyle={{ background: '#12211C', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }} />
-              <Bar dataKey="orders" fill="#D4AF37" radius={[8, 8, 0, 0]} />
+              <Tooltip contentStyle={{ background: '#201A17', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', color: '#fff' }} />
+              <Bar dataKey="orders" fill="#EFAC71" radius={[8, 8, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         ) : (
@@ -2132,9 +2132,9 @@ function AIAssistantTab() {
     const escaped = content
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const html = escaped
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-[#D4AF37]">$1</strong>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-[#EFAC71]">$1</strong>')
       .replace(/`([^`]+)`/g, '<code class="rounded bg-white/10 px-1.5 py-0.5 text-[12px] font-mono">$1</code>')
-      .replace(/^(\s*)[-•] (.+)$/gm, '$1<span class="text-[#D4AF37] mr-1.5">•</span>$2')
+      .replace(/^(\s*)[-•] (.+)$/gm, '$1<span class="text-[#EFAC71] mr-1.5">•</span>$2')
       .replace(/\n/g, '<br/>');
     return <div dangerouslySetInnerHTML={{ __html: html }} />;
   };
@@ -2156,10 +2156,10 @@ function AIAssistantTab() {
       {/* Header bar with provider status */}
       <div className="mb-3 flex items-center justify-between rounded-2xl border border-white/[0.06] bg-white/[0.02] px-4 py-2.5">
         <div className="flex items-center gap-2.5">
-          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#D4AF37] to-amber-600 text-black">
+          <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#EFAC71] to-amber-600 text-black">
             <Sparkles className="h-4 w-4" />
             {provider && (
-              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#0B1512] bg-green-400" />
+              <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#15110F] bg-green-400" />
             )}
           </div>
           <div>
@@ -2194,13 +2194,13 @@ function AIAssistantTab() {
               className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {msg.role === 'assistant' && (
-                <div className="mr-2 mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#D4AF37] to-amber-600 text-black">
+                <div className="mr-2 mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#EFAC71] to-amber-600 text-black">
                   <Sparkles className="h-3.5 w-3.5" />
                 </div>
               )}
               <div className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
                 msg.role === 'user'
-                  ? 'bg-[#D4AF37] text-black font-medium'
+                  ? 'bg-[#EFAC71] text-black font-medium'
                   : 'bg-white/[0.05] text-white/90'
               }`}>
                 {msg.role === 'assistant' ? renderContent(msg.content) : msg.content}
@@ -2214,14 +2214,14 @@ function AIAssistantTab() {
               initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               className="flex justify-start"
             >
-              <div className="mr-2 mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#D4AF37] to-amber-600 text-black">
+              <div className="mr-2 mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#EFAC71] to-amber-600 text-black">
                 <Sparkles className="h-3.5 w-3.5 animate-pulse" />
               </div>
               <div className="rounded-2xl bg-white/[0.05] px-4 py-3 text-sm">
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] animate-pulse" style={{ animationDelay: '0ms' }} />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] animate-pulse" style={{ animationDelay: '150ms' }} />
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] animate-pulse" style={{ animationDelay: '300ms' }} />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#EFAC71] animate-pulse" style={{ animationDelay: '0ms' }} />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#EFAC71] animate-pulse" style={{ animationDelay: '150ms' }} />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#EFAC71] animate-pulse" style={{ animationDelay: '300ms' }} />
                 </span>
               </div>
             </motion.div>
@@ -2237,7 +2237,7 @@ function AIAssistantTab() {
                 <button
                   key={q}
                   onClick={() => send(q)}
-                  className="text-left rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs text-white/60 hover:bg-white/[0.05] hover:border-[#D4AF37]/30 hover:text-white transition-all"
+                  className="text-left rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-2 text-xs text-white/60 hover:bg-white/[0.05] hover:border-[#EFAC71]/30 hover:text-white transition-all"
                 >
                   {q}
                 </button>
@@ -2255,12 +2255,12 @@ function AIAssistantTab() {
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && !e.shiftKey && send(input)}
             disabled={loading}
-            className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#D4AF37]/50 disabled:opacity-50"
+            className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#EFAC71]/50 disabled:opacity-50"
           />
           <button
             onClick={() => send(input)}
             disabled={!input.trim() || loading}
-            className="rounded-xl bg-[#D4AF37] px-4 text-black hover:bg-amber-400 disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 font-bold"
+            className="rounded-xl bg-[#EFAC71] px-4 text-black hover:bg-amber-400 disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center gap-1.5 font-bold"
           >
             <Send className="h-4 w-4" />
           </button>
@@ -2341,7 +2341,7 @@ function TeamChatTab() {
     <div className="max-w-3xl mx-auto">
       <GlassCard hover={false}>
         <h3 className="text-sm font-semibold tracking-wider uppercase text-white/40 mb-4 flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 text-[#D4AF37]" /> Team Group Chat
+          <MessageCircle className="h-4 w-4 text-[#EFAC71]" /> Team Group Chat
           <span className="ml-auto text-[10px] text-white/25 normal-case tracking-normal">Barista · Cashier · Owner</span>
         </h3>
         <ChatPanel
@@ -2437,7 +2437,7 @@ function TicketsTab() {
         {active.status === 'accepted' && (
           <GlassCard hover={false}>
             <h3 className="text-sm font-semibold tracking-wider uppercase text-white/40 mb-4 flex items-center gap-2">
-              <MessageCircle className="h-4 w-4 text-[#D4AF37]" /> Live Chat with {active.clientName}
+              <MessageCircle className="h-4 w-4 text-[#EFAC71]" /> Live Chat with {active.clientName}
             </h3>
             <ChatPanel
               conversationId={`ticket:${active.id}`}
@@ -2491,7 +2491,7 @@ function TicketsTab() {
               <GlassCard key={t.id} onClick={() => setActive(t)} className="flex items-center justify-between p-4">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-sm font-bold text-[#D4AF37]">{t.id}</span>
+                    <span className="text-sm font-bold text-[#EFAC71]">{t.id}</span>
                     <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase ${t.status === 'accepted' ? 'bg-green-500/10 text-green-400' : 'bg-white/5 text-white/40'}`}>{t.status}</span>
                   </div>
                   <div className="mt-0.5 text-sm text-white/50">{t.clientName} · {t.subject}</div>
@@ -2594,7 +2594,7 @@ function OrdersTab() {
         </GlassCard>
         <GlassCard hover={false}>
           <div className="text-xs text-white/40 uppercase tracking-wider">Total revenue (all-time)</div>
-          <div className="mt-1 text-2xl font-bold text-[#D4AF37]">{formatMoney(totalAll)}</div>
+          <div className="mt-1 text-2xl font-bold text-[#EFAC71]">{formatMoney(totalAll)}</div>
         </GlassCard>
         <GlassCard hover={false}>
           <div className="text-xs text-white/40 uppercase tracking-wider">Orders</div>
@@ -2633,7 +2633,7 @@ function OrdersTab() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by order ID, customer, product..."
-            className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-2.5 pl-11 pr-4 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#D4AF37]/50"
+            className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] py-2.5 pl-11 pr-4 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#EFAC71]/50"
           />
         </div>
         <div className="flex gap-1.5">
@@ -2643,7 +2643,7 @@ function OrdersTab() {
               onClick={() => setFilter(f)}
               className={`rounded-xl px-3 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
                 filter === f
-                  ? 'bg-[#D4AF37] text-black'
+                  ? 'bg-[#EFAC71] text-black'
                   : 'border border-white/[0.08] text-white/50 hover:bg-white/5'
               }`}
             >
@@ -2668,7 +2668,7 @@ function OrdersTab() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-bold text-[#D4AF37]">{o.id}</span>
+                      <span className="text-sm font-bold text-[#EFAC71]">{o.id}</span>
                       <span className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
                         o.status === 'Paid' ? 'bg-green-500/10 text-green-400' :
                         o.status === 'Ready' ? 'bg-emerald-500/10 text-emerald-400' :
@@ -2690,7 +2690,7 @@ function OrdersTab() {
                     </div>
                   </div>
                   <div className="flex flex-col items-end gap-2">
-                    <span className="text-base font-bold text-[#D4AF37]">{formatMoney(o.total)}</span>
+                    <span className="text-base font-bold text-[#EFAC71]">{formatMoney(o.total)}</span>
                     <div className="flex items-center gap-1.5">
                       {o.status !== 'Paid' && o.status !== 'Cancelled' && (
                         <button
@@ -2728,7 +2728,7 @@ function OrdersTab() {
             >
               <motion.div
                 initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-                className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[#12211C] p-6"
+                className="w-full max-w-md rounded-2xl border border-red-500/30 bg-[#201A17] p-6"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center gap-3 mb-4">
@@ -2885,7 +2885,7 @@ function InvoicesTab() {
       <div className="grid sm:grid-cols-3 gap-3">
         <GlassCard hover={false}>
           <div className="text-xs text-white/40 uppercase tracking-wider">Suppliers</div>
-          <div className="mt-1 text-2xl font-bold text-[#D4AF37]">{suppliers.length}</div>
+          <div className="mt-1 text-2xl font-bold text-[#EFAC71]">{suppliers.length}</div>
         </GlassCard>
         <GlassCard hover={false}>
           <div className="text-xs text-white/40 uppercase tracking-wider">Invoices this month</div>
@@ -2905,7 +2905,7 @@ function InvoicesTab() {
         <button
           onClick={() => setView('suppliers')}
           className={`rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
-            view === 'suppliers' ? 'bg-[#D4AF37] text-black' : 'border border-white/[0.08] text-white/50 hover:bg-white/5'
+            view === 'suppliers' ? 'bg-[#EFAC71] text-black' : 'border border-white/[0.08] text-white/50 hover:bg-white/5'
           }`}
         >
           Suppliers
@@ -2913,7 +2913,7 @@ function InvoicesTab() {
         <button
           onClick={() => setView('history')}
           className={`rounded-xl px-4 py-2 text-xs font-semibold uppercase tracking-wider transition-colors ${
-            view === 'history' ? 'bg-[#D4AF37] text-black' : 'border border-white/[0.08] text-white/50 hover:bg-white/5'
+            view === 'history' ? 'bg-[#EFAC71] text-black' : 'border border-white/[0.08] text-white/50 hover:bg-white/5'
           }`}
         >
           Invoice History ({invoices.length})
@@ -2944,7 +2944,7 @@ function InvoicesTab() {
                       {s.phone && <p className="text-[11px] text-white/40">📞 {s.phone}</p>}
                       {s.address && <p className="text-[11px] text-white/40 truncate">📍 {s.address}</p>}
                     </div>
-                    <span className="rounded-full bg-[#D4AF37]/10 px-2 py-0.5 text-[10px] font-semibold text-[#D4AF37]">
+                    <span className="rounded-full bg-[#EFAC71]/10 px-2 py-0.5 text-[10px] font-semibold text-[#EFAC71]">
                       {s.products.length} item{s.products.length !== 1 ? 's' : ''}
                     </span>
                   </div>
@@ -2953,7 +2953,7 @@ function InvoicesTab() {
                       {s.products.map((p) => (
                         <div key={p.id} className="flex items-center justify-between text-xs">
                           <span className="text-white/60 truncate">{p.name}{p.unit ? ` / ${p.unit}` : ''}</span>
-                          <span className="font-semibold text-[#D4AF37]">{formatMoney(p.price)}</span>
+                          <span className="font-semibold text-[#EFAC71]">{formatMoney(p.price)}</span>
                         </div>
                       ))}
                     </div>
@@ -2986,7 +2986,7 @@ function InvoicesTab() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-bold text-[#D4AF37]">{inv.number}</span>
+                      <span className="text-sm font-bold text-[#EFAC71]">{inv.number}</span>
                       <span className="rounded-full bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold text-white/50">{inv.supplierName}</span>
                     </div>
                     <div className="mt-1 text-xs text-white/40">
@@ -3004,11 +3004,11 @@ function InvoicesTab() {
                     </div>
                   </div>
                   <div className="text-right flex flex-col items-end gap-1.5">
-                    <div className="text-base font-bold text-[#D4AF37]">{formatMoney(inv.total)}</div>
+                    <div className="text-base font-bold text-[#EFAC71]">{formatMoney(inv.total)}</div>
                     <div className="text-[10px] text-white/30">{inv.lines.length} line{inv.lines.length !== 1 ? 's' : ''}</div>
                     <button
                       onClick={() => navigate(`/cashier/invoice?id=${inv.id}`)}
-                      className="mt-1 rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-2.5 py-1 text-[10px] font-semibold text-[#D4AF37] hover:bg-[#D4AF37]/20 transition-colors flex items-center gap-1"
+                      className="mt-1 rounded-lg border border-[#EFAC71]/30 bg-[#EFAC71]/10 px-2.5 py-1 text-[10px] font-semibold text-[#EFAC71] hover:bg-[#EFAC71]/20 transition-colors flex items-center gap-1"
                       title="Open & print this invoice"
                     >
                       <Printer className="h-3 w-3" /> Open / Print
@@ -3032,12 +3032,12 @@ function InvoicesTab() {
             >
               <motion.div
                 initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-                className="w-full max-w-2xl rounded-2xl border border-white/[0.08] bg-[#12211C] my-8"
+                className="w-full max-w-2xl rounded-2xl border border-white/[0.08] bg-[#201A17] my-8"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center justify-between p-5 border-b border-white/[0.06]">
                   <h3 className="text-lg font-bold flex items-center gap-2">
-                    <FileText className="h-5 w-5 text-[#D4AF37]" />
+                    <FileText className="h-5 w-5 text-[#EFAC71]" />
                     {editSupplier ? 'Edit Supplier' : 'New Supplier'}
                   </h3>
                   <button onClick={() => setShowSupplierForm(false)} className="rounded-lg p-1 text-white/30 hover:text-white"><X className="h-5 w-5" /></button>
@@ -3088,7 +3088,7 @@ function InvoicesTab() {
                       />
                       <button
                         onClick={addProductLine}
-                        className="col-span-1 rounded-lg bg-[#D4AF37] text-black font-bold hover:bg-amber-400 transition-colors flex items-center justify-center"
+                        className="col-span-1 rounded-lg bg-[#EFAC71] text-black font-bold hover:bg-amber-400 transition-colors flex items-center justify-center"
                       >
                         <Plus className="h-4 w-4" />
                       </button>
@@ -3103,7 +3103,7 @@ function InvoicesTab() {
                         {sForm.products.map((p) => (
                           <div key={p.id} className="flex items-center gap-2 rounded-lg border border-white/[0.04] bg-black/20 px-3 py-2">
                             <span className="flex-1 text-sm truncate">{p.name}{p.unit ? ` / ${p.unit}` : ''}</span>
-                            <span className="text-sm font-semibold text-[#D4AF37]">{formatMoney(p.price)}</span>
+                            <span className="text-sm font-semibold text-[#EFAC71]">{formatMoney(p.price)}</span>
                             <button onClick={() => removeProductLine(p.id)} className="rounded p-1 text-white/30 hover:text-red-400">
                               <Trash2 className="h-3.5 w-3.5" />
                             </button>
@@ -3116,7 +3116,7 @@ function InvoicesTab() {
 
                 <div className="flex gap-3 p-5 border-t border-white/[0.06]">
                   <button onClick={() => setShowSupplierForm(false)} className="flex-1 rounded-xl border border-white/[0.08] py-3 text-sm font-medium text-white/70 hover:bg-white/5">Cancel</button>
-                  <button onClick={saveSupplier} disabled={!sForm.name.trim()} className="flex-1 rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black hover:bg-amber-400 disabled:opacity-30">
+                  <button onClick={saveSupplier} disabled={!sForm.name.trim()} className="flex-1 rounded-xl bg-[#EFAC71] py-3 text-sm font-bold text-black hover:bg-amber-400 disabled:opacity-30">
                     {editSupplier ? 'Update Supplier' : 'Create Supplier'}
                   </button>
                 </div>
@@ -3160,9 +3160,9 @@ function ReportsTab() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-white/[0.06] bg-[#0E1A16] p-6">
+      <div className="rounded-2xl border border-white/[0.06] bg-[#1C1612] p-6">
         <h2 className="text-lg font-bold mb-1 flex items-center gap-2">
-          <FileText className="h-5 w-5 text-[#D4AF37]" /> Generate Shift Report
+          <FileText className="h-5 w-5 text-[#EFAC71]" /> Generate Shift Report
         </h2>
         <p className="text-sm text-white/40 mb-6">
           Filter sales + consommation by cashier, shift, and period — then open the printable rapport.
@@ -3174,11 +3174,11 @@ function ReportsTab() {
             <select
               value={cashier}
               onChange={(e) => setCashier(e.target.value)}
-              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white outline-none focus:border-[#D4AF37]/50"
+              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white outline-none focus:border-[#EFAC71]/50"
             >
-              <option value="All Cashiers" className="bg-[#12211C]">All Cashiers</option>
+              <option value="All Cashiers" className="bg-[#201A17]">All Cashiers</option>
               {cashiers.map((s) => (
-                <option key={s.id} value={s.name} className="bg-[#12211C]">{s.name}</option>
+                <option key={s.id} value={s.name} className="bg-[#201A17]">{s.name}</option>
               ))}
             </select>
           </div>
@@ -3188,11 +3188,11 @@ function ReportsTab() {
             <select
               value={shift}
               onChange={(e) => setShift(e.target.value as 'day' | 'night' | 'all')}
-              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white outline-none focus:border-[#D4AF37]/50"
+              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white outline-none focus:border-[#EFAC71]/50"
             >
-              <option value="all" className="bg-[#12211C]">All hours</option>
-              <option value="day" className="bg-[#12211C]">☀️ Jour (06:00–18:00)</option>
-              <option value="night" className="bg-[#12211C]">🌙 Nuit (18:00–06:00)</option>
+              <option value="all" className="bg-[#201A17]">All hours</option>
+              <option value="day" className="bg-[#201A17]">☀️ Jour (06:00–18:00)</option>
+              <option value="night" className="bg-[#201A17]">🌙 Nuit (18:00–06:00)</option>
             </select>
           </div>
 
@@ -3201,11 +3201,11 @@ function ReportsTab() {
             <select
               value={period}
               onChange={(e) => setPeriod(e.target.value as 'day' | 'week' | 'month')}
-              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white outline-none focus:border-[#D4AF37]/50"
+              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white outline-none focus:border-[#EFAC71]/50"
             >
-              <option value="day" className="bg-[#12211C]">📅 Jour</option>
-              <option value="week" className="bg-[#12211C]">🗓 Semaine</option>
-              <option value="month" className="bg-[#12211C]">📆 Mois</option>
+              <option value="day" className="bg-[#201A17]">📅 Jour</option>
+              <option value="week" className="bg-[#201A17]">🗓 Semaine</option>
+              <option value="month" className="bg-[#201A17]">📆 Mois</option>
             </select>
           </div>
 
@@ -3215,7 +3215,7 @@ function ReportsTab() {
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white outline-none focus:border-[#D4AF37]/50"
+              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white outline-none focus:border-[#EFAC71]/50"
             />
           </div>
         </div>
@@ -3228,7 +3228,7 @@ function ReportsTab() {
       </div>
 
       {/* Quick presets */}
-      <div className="rounded-2xl border border-white/[0.06] bg-[#0E1A16] p-6">
+      <div className="rounded-2xl border border-white/[0.06] bg-[#1C1612] p-6">
         <h3 className="text-sm font-semibold tracking-wider uppercase text-white/40 mb-4">Quick Presets</h3>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {[
@@ -3247,10 +3247,10 @@ function ReportsTab() {
                 });
                 navigate(`/report?${p.toString()}`);
               }}
-              className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-left text-sm hover:border-[#D4AF37]/30 hover:bg-white/[0.04] transition-colors flex items-center justify-between"
+              className="rounded-xl border border-white/[0.08] bg-white/[0.02] px-4 py-3 text-left text-sm hover:border-[#EFAC71]/30 hover:bg-white/[0.04] transition-colors flex items-center justify-between"
             >
               <span>{preset.label}</span>
-              <span className="text-[10px] text-[#D4AF37]/70">→</span>
+              <span className="text-[10px] text-[#EFAC71]/70">→</span>
             </button>
           ))}
         </div>
@@ -3335,13 +3335,13 @@ function SettingsTab() {
         </p>
         <GlassCard hover={false}>
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-[#D4AF37]/15">
-              <DollarSign className="h-6 w-6 text-[#D4AF37]" />
+            <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-[#EFAC71]/15">
+              <DollarSign className="h-6 w-6 text-[#EFAC71]" />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-base font-bold">Devise du café</h3>
               <p className="mt-0.5 text-xs text-white/45">
-                Actuelle : <span className="font-mono text-[#D4AF37]">{formatMoney(10)}</span>
+                Actuelle : <span className="font-mono text-[#EFAC71]">{formatMoney(10)}</span>
               </p>
               <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {CURRENCIES.map((c) => {
@@ -3352,8 +3352,8 @@ function SettingsTab() {
                       onClick={() => applyCurrency(c.code)}
                       className={`rounded-xl border px-3 py-2.5 text-center transition-all active:scale-[0.97] ${
                         active
-                          ? 'border-[#D4AF37] bg-[#D4AF37]/[0.12] text-[#D4AF37] ring-1 ring-[#D4AF37]/40'
-                          : 'border-white/[0.08] bg-white/[0.02] text-white/60 hover:border-[#D4AF37]/40 hover:bg-[#D4AF37]/[0.06]'
+                          ? 'border-[#EFAC71] bg-[#EFAC71]/[0.12] text-[#EFAC71] ring-1 ring-[#EFAC71]/40'
+                          : 'border-white/[0.08] bg-white/[0.02] text-white/60 hover:border-[#EFAC71]/40 hover:bg-[#EFAC71]/[0.06]'
                       }`}
                       title={c.label}
                     >
@@ -3377,8 +3377,8 @@ function SettingsTab() {
 
       <GlassCard hover={false}>
         <div className="flex items-start gap-4">
-          <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl ${enabled ? 'bg-[#D4AF37]/15' : 'bg-white/[0.04]'}`}>
-            {enabled ? <Wifi className="h-6 w-6 text-[#D4AF37]" /> : <WifiOff className="h-6 w-6 text-white/40" />}
+          <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl ${enabled ? 'bg-[#EFAC71]/15' : 'bg-white/[0.04]'}`}>
+            {enabled ? <Wifi className="h-6 w-6 text-[#EFAC71]" /> : <WifiOff className="h-6 w-6 text-white/40" />}
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-3">
@@ -3395,7 +3395,7 @@ function SettingsTab() {
               <button
                 disabled={busy}
                 onClick={() => toggle(!enabled)}
-                className={`relative h-7 w-12 flex-shrink-0 rounded-full transition-colors disabled:opacity-50 ${enabled ? 'bg-[#D4AF37]' : 'bg-white/15'}`}
+                className={`relative h-7 w-12 flex-shrink-0 rounded-full transition-colors disabled:opacity-50 ${enabled ? 'bg-[#EFAC71]' : 'bg-white/15'}`}
                 title={enabled ? 'Désactiver' : 'Activer'}
               >
                 <span className={`absolute top-1 h-5 w-5 rounded-full bg-black transition-all ${enabled ? 'left-6' : 'left-1'}`} />
@@ -3505,7 +3505,7 @@ function PlatformStressPanel() {
     }
   };
 
-  const Progress = ({ percent, color = 'bg-[#D4AF37]' }: { percent: number; color?: string }) => (
+  const Progress = ({ percent, color = 'bg-[#EFAC71]' }: { percent: number; color?: string }) => (
     <div className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
       <motion.div
         initial={{ width: 0 }}
@@ -3522,7 +3522,7 @@ function PlatformStressPanel() {
   return (
     <div>
       <h2 className="mb-1 flex items-center gap-2 text-lg font-bold">
-        <Gauge className="h-5 w-5 text-[#D4AF37]" /> Platform Stress
+        <Gauge className="h-5 w-5 text-[#EFAC71]" /> Platform Stress
       </h2>
       <p className="mb-4 text-sm text-white/40">
         Surveillez les appareils actifs et la capacité de la base de données.
@@ -3553,17 +3553,17 @@ function PlatformStressPanel() {
           {/* Database usage */}
           <div className={`rounded-2xl border p-4 ${databasePercent >= 80 ? 'border-red-500/35 bg-red-500/[0.05]' : 'border-white/[0.07] bg-white/[0.02]'}`}>
             <div className="flex items-center gap-2">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${databasePercent >= 80 ? 'bg-red-500/15' : 'bg-[#D4AF37]/10'}`}><Database className={`h-5 w-5 ${databasePercent >= 80 ? 'text-red-400' : 'text-[#D4AF37]'}`} /></div>
+              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${databasePercent >= 80 ? 'bg-red-500/15' : 'bg-[#EFAC71]/10'}`}><Database className={`h-5 w-5 ${databasePercent >= 80 ? 'text-red-400' : 'text-[#EFAC71]'}`} /></div>
               <div>
                 <div className="text-sm font-semibold">Base de données Neon</div>
                 <div className="text-[11px] text-white/35">limite actuelle : {stress?.database.limitMB ?? 1024} MB</div>
               </div>
             </div>
             <div className="mt-5 flex items-end justify-between">
-              <div><span className={`text-3xl font-bold ${databasePercent >= 80 ? 'text-red-400' : 'text-[#D4AF37]'}`}>{stress?.database.usedMB ?? '—'}</span><span className="ml-1 text-sm text-white/35">MB</span></div>
+              <div><span className={`text-3xl font-bold ${databasePercent >= 80 ? 'text-red-400' : 'text-[#EFAC71]'}`}>{stress?.database.usedMB ?? '—'}</span><span className="ml-1 text-sm text-white/35">MB</span></div>
               <span className={`text-sm font-semibold ${databasePercent >= 80 ? 'text-red-400' : 'text-white/60'}`}>{databasePercent}%</span>
             </div>
-            <div className="mt-2"><Progress percent={databasePercent} color={databasePercent >= 80 ? 'bg-red-500' : databasePercent >= 60 ? 'bg-amber-400' : 'bg-[#D4AF37]'} /></div>
+            <div className="mt-2"><Progress percent={databasePercent} color={databasePercent >= 80 ? 'bg-red-500' : databasePercent >= 60 ? 'bg-amber-400' : 'bg-[#EFAC71]'} /></div>
             {stress?.database.error && <p className="mt-2 text-[11px] text-red-400">Lecture DB indisponible : {stress.database.error}</p>}
           </div>
         </div>
@@ -3583,7 +3583,7 @@ function PlatformStressPanel() {
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
-              <button onClick={downloadBackup} className="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-3 py-2 text-xs font-semibold text-[#D4AF37] hover:bg-[#D4AF37]/20"><Download className="h-3.5 w-3.5" /> Backup JSON</button>
+              <button onClick={downloadBackup} className="inline-flex items-center gap-2 rounded-xl border border-[#EFAC71]/30 bg-[#EFAC71]/10 px-3 py-2 text-xs font-semibold text-[#EFAC71] hover:bg-[#EFAC71]/20"><Download className="h-3.5 w-3.5" /> Backup JSON</button>
               <button
                 disabled={!resetAvailable || !backupReady}
                 onClick={() => setConfirmReset(true)}
@@ -3600,7 +3600,7 @@ function PlatformStressPanel() {
       <AnimatePresence>
         {confirmReset && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" onClick={() => !resetting && setConfirmReset(false)}>
-            <motion.div initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }} className="w-full max-w-md rounded-3xl border border-red-500/35 bg-[#0E1A16] p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <motion.div initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }} className="w-full max-w-md rounded-3xl border border-red-500/35 bg-[#1C1612] p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
               <div className="flex items-start gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-500/15"><AlertTriangle className="h-5 w-5 text-red-400" /></div><div><h3 className="text-lg font-bold">Réinitialiser les anciennes données ?</h3><p className="mt-1 text-xs leading-relaxed text-white/45">Cette opération supprime définitivement orders, paiements, factures, chat, rapports, logs, notifications, inventory et loyalty.</p></div></div>
               <div className="mt-4 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] p-3 text-xs text-amber-200/80">Staff, produits, catégories, fournisseurs et réglages seront conservés. Vous avez téléchargé le backup JSON.</div>
               <div className="mt-5 grid grid-cols-2 gap-3"><button disabled={resetting} onClick={() => setConfirmReset(false)} className="rounded-xl border border-white/10 py-3 text-sm font-semibold text-white/70 hover:bg-white/[0.05]">Annuler</button><button disabled={resetting} onClick={() => void doReset()} className="rounded-xl bg-red-500 py-3 text-sm font-bold text-white hover:bg-red-400 disabled:opacity-50">{resetting ? 'Nettoyage…' : 'Oui, supprimer'}</button></div>
@@ -3633,7 +3633,7 @@ function LoyaltyTab() {
     tier === 'Black'
       ? 'bg-white/[0.08] text-white border-white/20'
       : tier === 'Gold'
-      ? 'bg-[#D4AF37]/15 text-[#D4AF37] border-[#D4AF37]/30'
+      ? 'bg-[#EFAC71]/15 text-[#EFAC71] border-[#EFAC71]/30'
       : 'bg-slate-400/10 text-slate-300 border-slate-400/20';
 
   const totalPoints = members.reduce((s, m) => s + m.points, 0);
@@ -3643,7 +3643,7 @@ function LoyaltyTab() {
     <div>
       <div className="mb-6 flex items-center justify-between gap-3 flex-wrap">
         <div>
-          <h2 className="text-lg font-bold flex items-center gap-2"><Star className="h-5 w-5 text-[#D4AF37]" /> Loyalty / VIP</h2>
+          <h2 className="text-lg font-bold flex items-center gap-2"><Star className="h-5 w-5 text-[#EFAC71]" /> Loyalty / VIP</h2>
           <p className="text-sm text-white/40">Membres, points et niveaux (Silver · Gold · Black).</p>
         </div>
         <div className="relative">
@@ -3652,14 +3652,14 @@ function LoyaltyTab() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher un membre..."
-            className="rounded-2xl border border-white/[0.08] bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50"
+            className="rounded-2xl border border-white/[0.08] bg-white/[0.03] py-2.5 pl-10 pr-4 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EFAC71]/50"
           />
         </div>
       </div>
 
       <div className="mb-6 grid grid-cols-3 gap-3">
         <GlassCard hover={false} className="text-center">
-          <div className="text-2xl font-bold text-[#D4AF37]">{members.length}</div>
+          <div className="text-2xl font-bold text-[#EFAC71]">{members.length}</div>
           <div className="mt-1 text-[10px] uppercase tracking-wider text-white/40">Membres</div>
         </GlassCard>
         <GlassCard hover={false} className="text-center">
@@ -3697,12 +3697,12 @@ function LoyaltyTab() {
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="text-right">
-                    <div className="text-lg font-bold text-[#D4AF37]">{m.points}</div>
+                    <div className="text-lg font-bold text-[#EFAC71]">{m.points}</div>
                     <div className="text-[10px] uppercase tracking-wider text-white/30">points</div>
                   </div>
                   <div className="flex items-center gap-1">
                     <button onClick={() => { adjustLoyaltyPoints(m.id, -10); reload(); }} className="rounded-lg border border-white/10 px-2 py-1 text-xs text-white/60 hover:bg-white/[0.05]">−10</button>
-                    <button onClick={() => { adjustLoyaltyPoints(m.id, 10); reload(); }} className="rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/[0.08] px-2 py-1 text-xs text-[#D4AF37] hover:bg-[#D4AF37]/[0.16]">+10</button>
+                    <button onClick={() => { adjustLoyaltyPoints(m.id, 10); reload(); }} className="rounded-lg border border-[#EFAC71]/30 bg-[#EFAC71]/[0.08] px-2 py-1 text-xs text-[#EFAC71] hover:bg-[#EFAC71]/[0.16]">+10</button>
                     <button onClick={() => { if (confirm(`Supprimer ${m.name} ?`)) { deleteLoyaltyMember(m.id); reload(); } }} className="rounded-lg p-1.5 text-red-400/70 hover:bg-red-500/10 hover:text-red-400"><Trash2 className="h-3.5 w-3.5" /></button>
                   </div>
                 </div>

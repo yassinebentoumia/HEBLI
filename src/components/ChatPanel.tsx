@@ -129,7 +129,7 @@ export default function ChatPanel({
               >
                 <div className={`relative max-w-[78%] rounded-2xl px-3.5 py-2 ${
                   isMine
-                    ? 'bg-[#D4AF37] text-black'
+                    ? 'bg-[#EFAC71] text-black'
                     : 'bg-white/[0.05] text-white/90'
                 }`}>
                   {!isMine && (
@@ -163,7 +163,7 @@ export default function ChatPanel({
                     <motion.div
                       initial={{ opacity: 0, scale: 0.95 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      className={`absolute top-7 ${isMine ? 'right-0' : 'left-0'} z-10 rounded-lg border border-white/10 bg-[#12211C] shadow-2xl py-1 min-w-[140px]`}
+                      className={`absolute top-7 ${isMine ? 'right-0' : 'left-0'} z-10 rounded-lg border border-white/10 bg-[#201A17] shadow-2xl py-1 min-w-[140px]`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <button
@@ -194,11 +194,11 @@ export default function ChatPanel({
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && send()}
           placeholder={placeholder}
-          className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50 transition-colors"
+          className="flex-1 rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EFAC71]/50 transition-colors"
         />
         <button
           onClick={send}
-          className="rounded-xl bg-[#D4AF37] px-4 text-black hover:bg-amber-400 transition-colors active:scale-95"
+          className="rounded-xl bg-[#EFAC71] px-4 text-black hover:bg-amber-400 transition-colors active:scale-95"
         >
           <Send className="h-4 w-4" />
         </button>
@@ -214,7 +214,7 @@ export default function ChatPanel({
           >
             <motion.div
               initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-sm rounded-2xl border border-red-500/30 bg-[#12211C] p-6"
+              className="w-full max-w-sm rounded-2xl border border-red-500/30 bg-[#201A17] p-6"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start gap-3 mb-4">

@@ -34,11 +34,11 @@ export default function MySchedule({ staffId }: { staffId: string }) {
     <div className="rounded-2xl border border-white/[0.06] bg-white/[0.02] p-4 sm:p-5">
       <div className="flex items-center justify-between">
         <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wider uppercase text-white/50">
-          <CalendarDays className="h-4 w-4 text-[#D4AF37]" />
+          <CalendarDays className="h-4 w-4 text-[#EFAC71]" />
           Mes horaires
         </h3>
         <div className="flex items-center gap-2">
-          <span className="rounded-full bg-[#D4AF37]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#D4AF37]">
+          <span className="rounded-full bg-[#EFAC71]/10 px-2.5 py-0.5 text-[10px] font-semibold text-[#EFAC71]">
             {fmtHours(weekly)} / semaine
           </span>
           <button
@@ -70,12 +70,12 @@ export default function MySchedule({ staffId }: { staffId: string }) {
                   <div
                     key={d.key}
                     className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-sm transition-colors ${
-                      isToday ? 'border-[#D4AF37]/40 bg-[#D4AF37]/[0.08]' : 'border-white/[0.05] bg-white/[0.02]'
+                      isToday ? 'border-[#EFAC71]/40 bg-[#EFAC71]/[0.08]' : 'border-white/[0.05] bg-white/[0.02]'
                     }`}
                   >
-                    <span className={`font-medium ${isToday ? 'text-[#D4AF37]' : 'text-white/70'}`}>
+                    <span className={`font-medium ${isToday ? 'text-[#EFAC71]' : 'text-white/70'}`}>
                       {d.labelFr}
-                      {isToday && <span className="ml-1.5 text-[9px] uppercase tracking-wider text-[#D4AF37]/70">· aujourd'hui</span>}
+                      {isToday && <span className="ml-1.5 text-[9px] uppercase tracking-wider text-[#EFAC71]/70">· aujourd'hui</span>}
                     </span>
                     {day.working ? (
                       <span className="flex items-center gap-1.5 font-mono text-white/80">

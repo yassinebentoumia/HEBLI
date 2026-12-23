@@ -54,7 +54,7 @@ export default function LanguageSwitcher({ variant = 'pill' }: Props) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="absolute end-0 top-full mt-2 w-44 rounded-xl border border-white/[0.08] bg-[#0E1A16] shadow-2xl shadow-black/50 overflow-hidden z-50"
+            className="absolute end-0 top-full mt-2 w-44 rounded-xl border border-white/[0.08] bg-[#1C1612] shadow-2xl shadow-black/50 overflow-hidden z-50"
           >
             {langs.map((l) => {
               const info = LANG_LABELS[l];
@@ -65,7 +65,7 @@ export default function LanguageSwitcher({ variant = 'pill' }: Props) {
                   onClick={() => { setLang(l); setOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-sm transition-colors ${
                     active
-                      ? 'bg-[#D4AF37]/10 text-[#D4AF37]'
+                      ? 'bg-[#EFAC71]/10 text-[#EFAC71]'
                       : 'text-white/70 hover:bg-white/[0.04] hover:text-white'
                   }`}
                 >
