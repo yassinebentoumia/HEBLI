@@ -33,7 +33,7 @@ import {
   Star,
   Calendar,
   Printer,
-  Wifi, WifiOff, CalendarDays, XCircle,
+  Wifi, WifiOff, CalendarDays, XCircle, Database, Download, RotateCcw, Gauge, ShieldAlert,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -104,6 +104,7 @@ import StaffTopBar from '@/components/StaffTopBar';
 import { HebliMark } from '@/components/Logo';
 import { getStaffTitle } from '@/utils/roles';
 import CategoryIcon from '@/components/CategoryIcon';
+import { getPlatformStress, downloadPlatformBackup, resetPlatformData, type PlatformStress } from '@/utils/api';
 
 function CategoryIconPreview({ name }: { name: string }) {
   return <CategoryIcon category={name || 'Coffee'} className="h-6 w-6 text-[#D4AF37]" strokeWidth={1.4} />;
@@ -3427,6 +3428,186 @@ function SettingsTab() {
         </div>
       </GlassCard>
       </div>
+
+      {/* Platform capacity / safe cleanup — Owner only */}
+      <PlatformStressPanel />
+    </div>
+  );
+}
+
+// ============================================================
+// Platform Stress Center (Owner only)
+// ============================================================
+function PlatformStressPanel() {
+  const [stress, setStress] = useState<PlatformStress | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState('');
+  const [backupReady, setBackupReady] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
+
+  const loadStress = useCallback(async () => {
+    try {
+      const response = await getPlatformStress();
+      setStress(response.data);
+      setMessage('');
+    } catch {
+      setMessage('Impossible de lire la capacité de la plateforme pour le moment.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadStress();
+    // Owner Stress view is the only place that polls this small metric. It counts
+    // active devices in the last 15 seconds, not full data/state.
+    const interval = setInterval(() => { void loadStress(); }, 5_000);
+    return () => clearInterval(interval);
+  }, [loadStress]);
+
+  const downloadBackup = async () => {
+    try {
+      setMessage('Création de la sauvegarde…');
+      const blob = await downloadPlatformBackup();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `hebli-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setBackupReady(true);
+      setMessage('Sauvegarde téléchargée. Vous pouvez maintenant nettoyer les anciennes données si nécessaire.');
+    } catch {
+      setMessage('La sauvegarde a échoué. Réessayez avant toute réinitialisation.');
+    }
+  };
+
+  const doReset = async () => {
+    setResetting(true);
+    try {
+      const result = await resetPlatformData();
+      const count = Object.values(result.data.counts).reduce((sum, value) => sum + Number(value || 0), 0);
+      setMessage(`Nettoyage terminé : ${count} anciennes données supprimées. Staff, produits, catégories, fournisseurs et réglages ont été conservés.`);
+      setConfirmReset(false);
+      setBackupReady(false);
+      await loadStress();
+    } catch (error: any) {
+      if (error?.code === 'reset_locked_until_80_percent') {
+        setMessage('Le nettoyage est verrouillé : la base doit atteindre 80% avant de pouvoir supprimer les anciennes données.');
+      } else {
+        setMessage('Le nettoyage a échoué. Vérifiez la connexion database puis réessayez.');
+      }
+    } finally {
+      setResetting(false);
+    }
+  };
+
+  const Progress = ({ percent, color = 'bg-[#D4AF37]' }: { percent: number; color?: string }) => (
+    <div className="h-2 overflow-hidden rounded-full bg-white/[0.07]">
+      <motion.div
+        initial={{ width: 0 }}
+        animate={{ width: `${Math.min(100, Math.max(0, percent))}%` }}
+        transition={{ duration: 0.5 }}
+        className={`h-full rounded-full ${color}`}
+      />
+    </div>
+  );
+
+  const databasePercent = stress?.database.percent || 0;
+  const resetAvailable = !!stress?.resetAvailable;
+
+  return (
+    <div>
+      <h2 className="mb-1 flex items-center gap-2 text-lg font-bold">
+        <Gauge className="h-5 w-5 text-[#D4AF37]" /> Platform Stress
+      </h2>
+      <p className="mb-4 text-sm text-white/40">
+        Surveillez les appareils actifs et la capacité de la base de données.
+      </p>
+
+      <GlassCard hover={false} className="overflow-hidden">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* Active users */}
+          <div className="rounded-2xl border border-white/[0.07] bg-white/[0.02] p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10"><Users className="h-5 w-5 text-emerald-400" /></div>
+                <div>
+                  <div className="text-sm font-semibold">Utilisateurs actifs</div>
+                  <div className="text-[11px] text-white/35">vus dans les {stress?.activeWindowSeconds || 15} dernières secondes</div>
+                </div>
+              </div>
+              <button onClick={() => void loadStress()} className="rounded-lg p-1.5 text-white/35 hover:bg-white/[0.05] hover:text-white" title="Actualiser"><RotateCcw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} /></button>
+            </div>
+            <div className="mt-5 flex items-end justify-between">
+              <div><span className="text-3xl font-bold text-emerald-400">{stress?.activeUsers ?? '—'}</span><span className="ml-1 text-sm text-white/35">/ {stress?.maxActiveUsers ?? 50}</span></div>
+              <span className="text-sm font-semibold text-white/60">{stress?.userPercent ?? 0}%</span>
+            </div>
+            <div className="mt-2"><Progress percent={stress?.userPercent || 0} color={(stress?.userPercent || 0) >= 80 ? 'bg-amber-400' : 'bg-emerald-400'} /></div>
+            <p className="mt-2 text-[11px] text-white/30">Capacité configurable avec PLATFORM_MAX_ACTIVE_USERS (défaut : 50).</p>
+          </div>
+
+          {/* Database usage */}
+          <div className={`rounded-2xl border p-4 ${databasePercent >= 80 ? 'border-red-500/35 bg-red-500/[0.05]' : 'border-white/[0.07] bg-white/[0.02]'}`}>
+            <div className="flex items-center gap-2">
+              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${databasePercent >= 80 ? 'bg-red-500/15' : 'bg-[#D4AF37]/10'}`}><Database className={`h-5 w-5 ${databasePercent >= 80 ? 'text-red-400' : 'text-[#D4AF37]'}`} /></div>
+              <div>
+                <div className="text-sm font-semibold">Base de données Neon</div>
+                <div className="text-[11px] text-white/35">limite actuelle : {stress?.database.limitMB ?? 1024} MB</div>
+              </div>
+            </div>
+            <div className="mt-5 flex items-end justify-between">
+              <div><span className={`text-3xl font-bold ${databasePercent >= 80 ? 'text-red-400' : 'text-[#D4AF37]'}`}>{stress?.database.usedMB ?? '—'}</span><span className="ml-1 text-sm text-white/35">MB</span></div>
+              <span className={`text-sm font-semibold ${databasePercent >= 80 ? 'text-red-400' : 'text-white/60'}`}>{databasePercent}%</span>
+            </div>
+            <div className="mt-2"><Progress percent={databasePercent} color={databasePercent >= 80 ? 'bg-red-500' : databasePercent >= 60 ? 'bg-amber-400' : 'bg-[#D4AF37]'} /></div>
+            {stress?.database.error && <p className="mt-2 text-[11px] text-red-400">Lecture DB indisponible : {stress.database.error}</p>}
+          </div>
+        </div>
+
+        {/* 80% backup/reset action */}
+        <div className={`mt-5 rounded-2xl border p-4 ${resetAvailable ? 'border-amber-500/30 bg-amber-500/[0.06]' : 'border-white/[0.06] bg-white/[0.015]'}`}>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex gap-3">
+              <div className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl ${resetAvailable ? 'bg-amber-500/15' : 'bg-white/[0.04]'}`}><ShieldAlert className={`h-5 w-5 ${resetAvailable ? 'text-amber-400' : 'text-white/30'}`} /></div>
+              <div>
+                <h3 className="text-sm font-bold">Sauvegarde & nettoyage sécurisé</h3>
+                <p className="mt-0.5 text-xs text-white/40">
+                  {resetAvailable
+                    ? '80% atteint : téléchargez la sauvegarde puis le nettoyage devient disponible.'
+                    : 'Le nettoyage est verrouillé et sera disponible uniquement à partir de 80% de capacité.'}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button onClick={downloadBackup} className="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-3 py-2 text-xs font-semibold text-[#D4AF37] hover:bg-[#D4AF37]/20"><Download className="h-3.5 w-3.5" /> Backup JSON</button>
+              <button
+                disabled={!resetAvailable || !backupReady}
+                onClick={() => setConfirmReset(true)}
+                className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/20 disabled:cursor-not-allowed disabled:opacity-30"
+              ><Trash2 className="h-3.5 w-3.5" /> Reset anciennes données</button>
+            </div>
+          </div>
+          <p className="mt-3 text-[10px] leading-relaxed text-white/30">Reset conserve : staff, produits, catégories, fournisseurs et réglages. Il supprime : orders, paiements, chats, factures, rapports/shifts, logs, notifications, inventory/consommation et loyalty.</p>
+        </div>
+
+        {message && <div className="mt-4 rounded-xl border border-white/[0.07] bg-black/20 p-3 text-xs text-white/60">{message}</div>}
+      </GlassCard>
+
+      <AnimatePresence>
+        {confirmReset && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[10050] flex items-center justify-center bg-black/75 backdrop-blur-sm p-4" onClick={() => !resetting && setConfirmReset(false)}>
+            <motion.div initial={{ scale: 0.94, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.94, opacity: 0 }} className="w-full max-w-md rounded-3xl border border-red-500/35 bg-[#0E1A16] p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
+              <div className="flex items-start gap-3"><div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-500/15"><AlertTriangle className="h-5 w-5 text-red-400" /></div><div><h3 className="text-lg font-bold">Réinitialiser les anciennes données ?</h3><p className="mt-1 text-xs leading-relaxed text-white/45">Cette opération supprime définitivement orders, paiements, factures, chat, rapports, logs, notifications, inventory et loyalty.</p></div></div>
+              <div className="mt-4 rounded-xl border border-amber-500/25 bg-amber-500/[0.06] p-3 text-xs text-amber-200/80">Staff, produits, catégories, fournisseurs et réglages seront conservés. Vous avez téléchargé le backup JSON.</div>
+              <div className="mt-5 grid grid-cols-2 gap-3"><button disabled={resetting} onClick={() => setConfirmReset(false)} className="rounded-xl border border-white/10 py-3 text-sm font-semibold text-white/70 hover:bg-white/[0.05]">Annuler</button><button disabled={resetting} onClick={() => void doReset()} className="rounded-xl bg-red-500 py-3 text-sm font-bold text-white hover:bg-red-400 disabled:opacity-50">{resetting ? 'Nettoyage…' : 'Oui, supprimer'}</button></div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

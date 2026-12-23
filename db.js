@@ -104,6 +104,12 @@ export class PostgresStateStore {
     return !result.rows[0].exists;
   }
 
+  // Database size used by Owner → Platform Stress.
+  async getUsageBytes() {
+    const result = await this.pool.query('SELECT pg_database_size(current_database())::bigint AS bytes');
+    return Number(result.rows[0]?.bytes || 0);
+  }
+
   // Rebuild the legacy state snapshot consumed by the existing client sync.
   async loadState() {
     const state = { _updatedAt: 0 };

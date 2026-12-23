@@ -26,6 +26,18 @@ export class ApiError extends Error {
   }
 }
 
+const DEVICE_STORAGE_KEY = 'hebli_phase2_device_id';
+function deviceId() {
+  let id = localStorage.getItem(DEVICE_STORAGE_KEY);
+  if (!id) {
+    id = typeof crypto !== 'undefined' && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `device-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    localStorage.setItem(DEVICE_STORAGE_KEY, id);
+  }
+  return id;
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   // A checkout must never spin forever. If the network/server is unavailable,
   // return a clear timeout error so the customer can retry.
@@ -38,7 +50,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   try {
     res = await fetch(path, {
       credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json', ...(init.headers || {}) },
+      headers: { 'Content-Type': 'application/json', 'X-Hebli-Device': deviceId(), ...(init.headers || {}) },
       signal: controller.signal,
       ...init,
     });
@@ -126,6 +138,33 @@ export const freeV2Table = (number: number) =>
 export const getV2Payments = (date?: string) =>
   request<ApiEnvelope<Payment[]>>(`/api/v2/payments${date ? `?date=${encodeURIComponent(date)}` : ''}`);
 
+// ----- Owner platform stress / backup / reset -----
+export interface PlatformStress {
+  activeUsers: number;
+  maxActiveUsers: number;
+  userPercent: number;
+  activeWindowSeconds: number;
+  database: {
+    usedBytes: number;
+    usedMB: number;
+    limitBytes: number;
+    limitMB: number;
+    percent: number;
+    thresholdReached: boolean;
+    error: string | null;
+  };
+  resetAvailable: boolean;
+}
+export const getPlatformStress = () => request<{ data: PlatformStress }>('/api/v2/platform-stress');
+export const downloadPlatformBackup = async () => {
+  const res = await fetch('/api/v2/platform-backup', { credentials: 'same-origin', headers: { 'X-Hebli-Device': deviceId() } });
+  if (!res.ok) throw new ApiError(res.status, 'backup_failed');
+  return res.blob();
+};
+export const resetPlatformData = () => request<{ data: { reset: boolean; counts: Record<string, number> } }>('/api/v2/platform-reset', {
+  method: 'POST', body: JSON.stringify({ confirmation: 'RESET_HEBLI_AFTER_BACKUP' }),
+});
+
 // ----- Realtime SSE -----
 export type Phase2Event = {
   type: string;
@@ -144,7 +183,7 @@ export function subscribePhase2Events(
   onEvent: (event: Phase2Event) => void,
   onError?: () => void,
 ): () => void {
-  const source = new EventSource(`/api/v2/events?scope=${scope}`, { withCredentials: true });
+  const source = new EventSource(`/api/v2/events?scope=${scope}&device=${encodeURIComponent(deviceId())}`, { withCredentials: true });
   const names = ['connected', 'order.created', 'order.updated', 'order.cancelled', 'order.paid', 'table.freed', 'state.updated'];
   names.forEach((name) => {
     source.addEventListener(name, (raw) => {

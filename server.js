@@ -613,7 +613,65 @@ function requireAuth(roles = []) {
     if (!staff) return res.status(401).json({ error: 'authentication_required' });
     if (roles.length && !roles.includes(staff.role)) return res.status(403).json({ error: 'insufficient_role' });
     req.staff = staff;
+    touchActiveUser(req, staff);
     next();
+  };
+}
+
+// ============================================================
+// Platform activity / capacity monitoring (Owner Stress Center)
+// ============================================================
+const activeDevices = new Map();
+const ACTIVE_WINDOW_MS = 15_000;
+const PLATFORM_MAX_ACTIVE_USERS = Math.max(1, Number(process.env.PLATFORM_MAX_ACTIVE_USERS || 50));
+const DATABASE_LIMIT_BYTES = Math.max(1, Number(process.env.DATABASE_LIMIT_BYTES || 1_073_741_824)); // Neon Free: 1GB
+
+function touchActiveUser(req, staff = null) {
+  const rawDevice = String(req.headers['x-hebli-device'] || req.query?.device || '').slice(0, 160);
+  // Device id comes from localStorage; fallback keeps diagnostics useful for old clients.
+  const fallback = `${clientIp(req)}|${String(req.headers['user-agent'] || '').slice(0, 80)}`;
+  const id = rawDevice || fallback;
+  activeDevices.set(id, { id, lastSeen: Date.now(), staff: sessionPublic(staff), ip: clientIp(req) });
+  return id;
+}
+
+function currentActiveUsers() {
+  const cutoff = Date.now() - ACTIVE_WINDOW_MS;
+  for (const [id, device] of activeDevices) {
+    if (device.lastSeen < cutoff) activeDevices.delete(id);
+  }
+  return Array.from(activeDevices.values());
+}
+
+function bytesToMB(bytes) { return Math.round((bytes / 1024 / 1024) * 100) / 100; }
+
+async function platformStressSnapshot() {
+  const devices = currentActiveUsers();
+  let usedBytes = 0;
+  let databaseError = null;
+  try {
+    if (sqlStore && databaseReady && typeof sqlStore.getUsageBytes === 'function') {
+      usedBytes = await sqlStore.getUsageBytes();
+    }
+  } catch (error) {
+    databaseError = String(error?.message || error);
+  }
+  const databasePercent = Math.min(100, Math.round((usedBytes / DATABASE_LIMIT_BYTES) * 10000) / 100);
+  const userPercent = Math.min(100, Math.round((devices.length / PLATFORM_MAX_ACTIVE_USERS) * 10000) / 100);
+  return {
+    activeUsers: devices.length,
+    maxActiveUsers: PLATFORM_MAX_ACTIVE_USERS,
+    userPercent,
+    activeWindowSeconds: ACTIVE_WINDOW_MS / 1000,
+    database: {
+      usedBytes,
+      usedMB: bytesToMB(usedBytes),
+      limitBytes: DATABASE_LIMIT_BYTES,
+      limitMB: bytesToMB(DATABASE_LIMIT_BYTES),
+      percent: databasePercent,
+      thresholdReached: databasePercent >= 80,
+      error: databaseError,
+    },
   };
 }
 
@@ -650,6 +708,12 @@ app.post('/api/v2/auth/logout', (_req, res) => {
   res.json({ ok: true });
 });
 
+// Every Phase 2 request refreshes activity timing for the Owner Stress Center.
+app.use('/api/v2', (req, _res, next) => {
+  touchActiveUser(req, getSessionStaff(req));
+  next();
+});
+
 // ============================================================
 // PHASE 2B — Server Sent Events (SSE) real-time event hub
 // ============================================================
@@ -669,9 +733,14 @@ function broadcastEvent(type, payload = {}, audience = 'all') {
 // Heartbeat keeps proxies from silently closing the event stream during service.
 setInterval(() => {
   for (const [id, client] of sseClients) {
-    try { client.res.write(': heartbeat\n\n'); } catch { sseClients.delete(id); }
+    try {
+      client.res.write(': heartbeat\n\n');
+      if (client.deviceId && activeDevices.has(client.deviceId)) {
+        activeDevices.get(client.deviceId).lastSeen = Date.now();
+      }
+    } catch { sseClients.delete(id); }
   }
-}, 25_000).unref();
+}, 10_000).unref();
 
 app.get('/api/v2/events', (req, res) => {
   const scope = req.query.scope === 'staff' ? 'staff' : 'client';
@@ -688,7 +757,8 @@ app.get('/api/v2/events', (req, res) => {
   });
   res.flushHeaders();
   const id = sseNextId++;
-  sseClients.set(id, { res, scope, staff: sessionPublic(staff) });
+  const deviceId = touchActiveUser(req, staff);
+  sseClients.set(id, { res, scope, staff: sessionPublic(staff), deviceId });
   res.write(`event: connected\ndata: ${JSON.stringify({ type: 'connected', scope, updatedAt: state._updatedAt || 0 })}\n\n`);
   req.on('close', () => sseClients.delete(id));
 });
@@ -743,6 +813,87 @@ function appendNotification(target, title, body, type = 'info') {
   collection('hebli_notifications').push(record);
   return record;
 }
+
+// ============================================================
+// OWNER PLATFORM STRESS CENTER
+// ============================================================
+let stressAlertSentAt = 0;
+const STRESS_ALERT_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+const RESET_PRESERVE_COLLECTIONS = new Set([
+  'hebli_staff',
+  'hebli_products',
+  'hebli_categories',
+  'hebli_suppliers',
+  'hebli_settings', // preserve chosen currency/platform settings
+]);
+const RESET_CLEAR_COLLECTIONS = [
+  'hebli_orders', 'hebli_payments', 'hebli_inventory',
+  'hebli_inventory_transactions', 'hebli_audit_logs', 'hebli_chat_messages',
+  'hebli_tickets', 'hebli_staff_sessions', 'hebli_notifications',
+  'hebli_invoices', 'hebli_consumptions', 'hebli_loyalty',
+];
+
+app.get('/api/v2/platform-stress', requireAuth(['Administrator']), async (_req, res) => {
+  const stress = await platformStressSnapshot();
+  // Owner notification once/day whenever database reaches 80%.
+  if (stress.database.thresholdReached && Date.now() - stressAlertSentAt > STRESS_ALERT_COOLDOWN_MS) {
+    stressAlertSentAt = Date.now();
+    const notification = appendNotification(
+      'Administrator',
+      'Alerte capacité base de données',
+      `La base utilise ${stress.database.percent}% (${stress.database.usedMB} MB / ${stress.database.limitMB} MB). Téléchargez une sauvegarde puis archivez/nettoyez les données.`,
+      'info',
+    );
+    const audit = appendAudit('Database Capacity Warning', `Database at ${stress.database.percent}%`, 'System');
+    try {
+      await commitState('platform.stress.warning', { databasePercent: stress.database.percent }, 'staff', [
+        { collection: 'hebli_notifications', data: notification },
+        { collection: 'hebli_audit_logs', data: audit },
+      ]);
+    } catch { /* stress UI still returns useful metrics */ }
+  }
+  res.json({ data: { ...stress, resetAvailable: stress.database.thresholdReached } });
+});
+
+// Owner downloads a complete JSON backup BEFORE any destructive cleanup.
+app.get('/api/v2/platform-backup', requireAuth(['Administrator']), (_req, res) => {
+  const filename = `hebli-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.json`;
+  res.set({
+    'Content-Type': 'application/json; charset=utf-8',
+    'Content-Disposition': `attachment; filename="${filename}"`,
+    'Cache-Control': 'no-store',
+  });
+  res.send(JSON.stringify({ exportedAt: nowIso(), version: 'phase2', state }, null, 2));
+});
+
+// Destructive cleanup only unlocks at >=80% database usage. It preserves ONLY
+// staff/products/categories/suppliers/settings as requested by the owner.
+app.post('/api/v2/platform-reset', requireAuth(['Administrator']), async (req, res) => {
+  const stress = await platformStressSnapshot();
+  if (!stress.database.thresholdReached) {
+    return res.status(403).json({ error: 'reset_locked_until_80_percent', databasePercent: stress.database.percent });
+  }
+  if (req.body?.confirmation !== 'RESET_HEBLI_AFTER_BACKUP') {
+    return res.status(400).json({ error: 'confirmation_required' });
+  }
+
+  const deletedAt = Date.now();
+  const tombstones = Array.isArray(state.hebli_tombstones) ? [...state.hebli_tombstones] : [];
+  const counts = {};
+  for (const collectionName of RESET_CLEAR_COLLECTIONS) {
+    const records = collection(collectionName);
+    counts[collectionName] = records.length;
+    records.forEach((record) => {
+      if (record?.id !== undefined) tombstones.push({ key: collectionName, id: record.id, deletedAt });
+    });
+    state[collectionName] = [];
+  }
+  state.hebli_tombstones = tombstones;
+  state.platformStress = { lastResetAt: nowIso(), lastResetBy: req.staff.name };
+
+  await commitState('platform.reset', { counts, preserved: Array.from(RESET_PRESERVE_COLLECTIONS) }, 'all');
+  res.json({ data: { reset: true, counts, preserved: Array.from(RESET_PRESERVE_COLLECTIONS) } });
+});
 
 // Optional Wi-Fi access on public (customer) endpoints only.
 function requireCafeAccess(req, res, next) {
