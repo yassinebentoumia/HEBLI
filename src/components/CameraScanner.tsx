@@ -184,13 +184,13 @@ export default function CameraScanner({ mode, staffName, savedFaceData, onClose,
 
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 backdrop-blur-md p-4">
-      <div className="relative w-full max-w-md bg-[#2B231F] rounded-3xl border border-white/[0.08] overflow-hidden shadow-2xl">
+      <div className="relative w-full max-w-md bg-[#12211C] rounded-3xl border border-white/[0.08] overflow-hidden shadow-2xl">
         
         {/* Header */}
         <div className="absolute top-0 left-0 right-0 z-10 p-4 flex justify-between items-start bg-gradient-to-b from-black/80 to-transparent">
           <div>
             <h3 className="text-white font-bold text-lg flex items-center gap-2">
-              <ScanFace className="h-5 w-5 text-[#EDAB70]" />
+              <ScanFace className="h-5 w-5 text-[#D4AF37]" />
               {mode === 'register' ? 'Register Face' : 'Verify Identity'}
             </h3>
             <p className="text-xs text-white/50 mt-1">{staffName}</p>
@@ -214,15 +214,15 @@ export default function CameraScanner({ mode, staffName, savedFaceData, onClose,
           {/* Face Outline Box */}
           <div className="relative z-10 w-48 h-64 border-2 border-white/30 rounded-3xl flex items-center justify-center">
             {/* Corner accents */}
-            <div className="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-[#EDAB70] rounded-tl-xl -mt-1 -ml-1" />
-            <div className="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-[#EDAB70] rounded-tr-xl -mt-1 -mr-1" />
-            <div className="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-[#EDAB70] rounded-bl-xl -mb-1 -ml-1" />
-            <div className="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-[#EDAB70] rounded-br-xl -mb-1 -mr-1" />
+            <div className="absolute top-0 left-0 w-6 h-6 border-t-4 border-l-4 border-[#D4AF37] rounded-tl-xl -mt-1 -ml-1" />
+            <div className="absolute top-0 right-0 w-6 h-6 border-t-4 border-r-4 border-[#D4AF37] rounded-tr-xl -mt-1 -mr-1" />
+            <div className="absolute bottom-0 left-0 w-6 h-6 border-b-4 border-l-4 border-[#D4AF37] rounded-bl-xl -mb-1 -ml-1" />
+            <div className="absolute bottom-0 right-0 w-6 h-6 border-b-4 border-r-4 border-[#D4AF37] rounded-br-xl -mb-1 -mr-1" />
             
             {/* Scanning Line Animation */}
             {status === 'scanning' && (
               <motion.div 
-                className="absolute left-0 right-0 h-0.5 bg-[#EDAB70] shadow-[0_0_15px_rgba(237,171,112,0.8)]"
+                className="absolute left-0 right-0 h-0.5 bg-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.8)]"
                 animate={{ top: ['10%', '90%', '10%'] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
               />
@@ -252,11 +252,11 @@ export default function CameraScanner({ mode, staffName, savedFaceData, onClose,
         </div>
 
         {/* Footer / Controls */}
-        <div className="p-6 bg-[#2B231F] border-t border-white/[0.08]">
+        <div className="p-6 bg-[#12211C] border-t border-white/[0.08]">
           {status === 'idle' && (
             <button 
               onClick={handleScan}
-              className="w-full bg-[#EDAB70] hover:bg-amber-400 text-black font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95"
+              className="w-full bg-[#D4AF37] hover:bg-amber-400 text-black font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95"
             >
               <Camera className="h-5 w-5" />
               {mode === 'register' ? 'Capture Face' : 'Scan Face Now'}
@@ -265,9 +265,9 @@ export default function CameraScanner({ mode, staffName, savedFaceData, onClose,
           
           {status === 'scanning' && (
             <div className="text-center">
-              <div className="text-[#EDAB70] font-bold mb-2 animate-pulse">Scanning Biometrics...</div>
+              <div className="text-[#D4AF37] font-bold mb-2 animate-pulse">Scanning Biometrics...</div>
               <div className="h-1 w-full bg-white/10 rounded-full overflow-hidden">
-                <div className="h-full bg-[#EDAB70] transition-all duration-75" style={{ width: `${scanProgress}%` }} />
+                <div className="h-full bg-[#D4AF37] transition-all duration-75" style={{ width: `${scanProgress}%` }} />
               </div>
               <p className="text-xs text-white/40 mt-2">Please keep your face in the frame</p>
             </div>

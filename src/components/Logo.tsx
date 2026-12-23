@@ -18,8 +18,18 @@ interface MarkProps {
   rounded?: string;
 }
 
-export function HebliMark({ className = 'h-9 w-9' }: MarkProps) {
-  return <img src="/mark.png" alt="HEBLI" className={`${className} object-contain`} />;
+// ---- Small brand chip (headers / login) ---------------------------------
+// Light medallion + thin gold ring + gloss. Crisp on the dark UI.
+export function HebliMark({ className = 'h-9 w-9', rounded = 'rounded-xl' }: MarkProps) {
+  return (
+    <span
+      className={`group relative inline-flex items-center justify-center overflow-hidden ${rounded} ${CARD_BG} ${className} ring-1 ring-[#D4AF37]/50 shadow-[0_6px_18px_-6px_rgba(0,0,0,0.6)]`}
+    >
+      {/* top gloss */}
+      <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/50 to-transparent" />
+      <img src={LOGO_SRC} alt="HEBLI" className="relative h-full w-full object-contain p-1 select-none" draggable={false} />
+    </span>
+  );
 }
 
 // Raw logo (already-light backgrounds: print invoices / reports).
@@ -32,7 +42,7 @@ export function HebliHeroLogo({ className = '' }: { className?: string }) {
   return (
     <div className={`relative mx-auto grid place-items-center ${className}`} style={{ width: 'min(78vw, 340px)', height: 'min(78vw, 340px)' }}>
       {/* Ambient dual glow */}
-      <div className="pointer-events-none absolute inset-0 -z-20 rounded-full bg-[#EDAB70]/25 blur-[70px]" />
+      <div className="pointer-events-none absolute inset-0 -z-20 rounded-full bg-[#D4AF37]/25 blur-[70px]" />
       <div className="pointer-events-none absolute inset-6 -z-20 rounded-full bg-emerald-400/10 blur-3xl" />
 
       {/* Rotating conic gold ring */}
@@ -41,7 +51,7 @@ export function HebliHeroLogo({ className = '' }: { className?: string }) {
         className="absolute inset-0 rounded-full"
         style={{
           background:
-            'conic-gradient(from 0deg, transparent 0deg, #EDAB70 60deg, #FFDCB7 120deg, #8C6F1F 180deg, transparent 240deg, #EDAB70 320deg, transparent 360deg)',
+            'conic-gradient(from 0deg, transparent 0deg, #D4AF37 60deg, #FFE8A3 120deg, #8C6F1F 180deg, transparent 240deg, #D4AF37 320deg, transparent 360deg)',
           WebkitMask: 'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))',
           mask: 'radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px))',
         }}
@@ -49,7 +59,7 @@ export function HebliHeroLogo({ className = '' }: { className?: string }) {
         transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
       />
       {/* Static fine gold hairline just inside the rotating ring */}
-      <div className="absolute inset-[10px] rounded-full border border-[#EDAB70]/25" />
+      <div className="absolute inset-[10px] rounded-full border border-[#D4AF37]/25" />
 
       {/* Corner ornaments (four gold ticks around the emblem) */}
       {[
@@ -59,7 +69,7 @@ export function HebliHeroLogo({ className = '' }: { className?: string }) {
         'right-1 top-1/2 -translate-y-1/2 rotate-90',
       ].map((pos, i) => (
         <div key={i} className={`pointer-events-none absolute ${pos}`}>
-          <div className="h-3 w-3 border-t border-[#EDAB70]/60" />
+          <div className="h-3 w-3 border-t border-[#D4AF37]/60" />
         </div>
       ))}
 
@@ -71,7 +81,7 @@ export function HebliHeroLogo({ className = '' }: { className?: string }) {
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
       >
         {/* medallion surface */}
-        <div className={`relative grid h-full w-full place-items-center overflow-hidden rounded-full ${CARD_BG} shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75),inset_0_2px_10px_rgba(255,255,255,0.6)] ring-1 ring-[#EDAB70]/40`}>
+        <div className={`relative grid h-full w-full place-items-center overflow-hidden rounded-full ${CARD_BG} shadow-[0_30px_80px_-20px_rgba(0,0,0,0.75),inset_0_2px_10px_rgba(255,255,255,0.6)] ring-1 ring-[#D4AF37]/40`}>
           {/* inner engraved rings */}
           <div className="pointer-events-none absolute inset-4 rounded-full border border-[#6B5B2E]/15" />
           <div className="pointer-events-none absolute inset-7 rounded-full border border-[#6B5B2E]/10" />
@@ -116,7 +126,7 @@ export function HebliLogo({
     <div className={`flex items-center gap-3 ${className}`}>
       <HebliMark className={mark} />
       <div className="leading-none">
-        <div className={`${word} font-bold tracking-[0.15em] text-[#EDAB70]`}>HEBLI</div>
+        <div className={`${word} font-bold tracking-[0.15em] text-[#D4AF37]`}>HEBLI</div>
         {tagline && (
           <div className="mt-1 text-[9px] sm:text-[10px] font-medium tracking-[0.3em] text-white/45 uppercase">
             Coffee × Working Space

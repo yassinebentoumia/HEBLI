@@ -4,7 +4,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, Check, ChevronDown } from 'lucide-react';
+import { Globe, Check } from 'lucide-react';
 import { useT } from '@/i18n/I18nProvider';
 import { LANG_LABELS, type Lang } from '@/i18n/translations';
 
@@ -26,7 +26,7 @@ export default function LanguageSwitcher({ variant = 'pill' }: Props) {
     return () => document.removeEventListener('mousedown', onClick);
   }, [open]);
 
-
+  const current = LANG_LABELS[lang];
   const langs = Object.keys(LANG_LABELS) as Lang[];
 
   return (
@@ -40,9 +40,9 @@ export default function LanguageSwitcher({ variant = 'pill' }: Props) {
         }
         title="Change language"
       >
-        
+        <span className="text-sm">{current.flag}</span>
         {variant === 'pill' && (
-          <><Globe size={17}/><span className="uppercase tracking-wider">{lang}</span><ChevronDown size={14}/></>
+          <span className="hidden sm:inline uppercase tracking-wider">{lang}</span>
         )}
         {variant === 'icon' && <Globe className="h-4 w-4" />}
       </button>
@@ -54,7 +54,7 @@ export default function LanguageSwitcher({ variant = 'pill' }: Props) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="absolute end-0 top-full mt-2 w-44 rounded-xl border border-white/[0.08] bg-[#201A17] shadow-2xl shadow-black/50 overflow-hidden z-50"
+            className="absolute end-0 top-full mt-2 w-44 rounded-xl border border-white/[0.08] bg-[#0E1A16] shadow-2xl shadow-black/50 overflow-hidden z-50"
           >
             {langs.map((l) => {
               const info = LANG_LABELS[l];
@@ -65,7 +65,7 @@ export default function LanguageSwitcher({ variant = 'pill' }: Props) {
                   onClick={() => { setLang(l); setOpen(false); }}
                   className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-sm transition-colors ${
                     active
-                      ? 'bg-[#EDAB70]/10 text-[#EDAB70]'
+                      ? 'bg-[#D4AF37]/10 text-[#D4AF37]'
                       : 'text-white/70 hover:bg-white/[0.04] hover:text-white'
                   }`}
                 >

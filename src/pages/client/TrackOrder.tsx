@@ -122,21 +122,21 @@ export default function TrackOrder() {
 
   if (!clientName) {
     return (
-      <div className="customer-room min-h-screen bg-[#15110F] text-white">
-        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#15110F]/80 backdrop-blur-xl">
+      <div className="min-h-screen bg-[#0B1512] text-white">
+        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B1512]/80 backdrop-blur-xl">
           <div className="mx-auto flex max-w-4xl items-center gap-4 px-4 py-4">
             <button onClick={() => navigate('/')} className="rounded-xl p-2 text-white/50 hover:text-white hover:bg-white/5 transition-colors">
               <ArrowLeft className="h-5 w-5" />
             </button>
-            <h1 className="text-xl font-bold tracking-tight"><span className="text-[#EDAB70]">HEBLI</span> <span className="hidden sm:inline">{t('track.title')}</span></h1>
+            <h1 className="text-xl font-bold tracking-tight"><span className="text-[#D4AF37]">HEBLI</span> <span className="hidden sm:inline">{t('track.title')}</span></h1>
             <div className="flex-1" />
             <LanguageSwitcher />
           </div>
         </header>
 
         <main className="mx-auto max-w-md px-4 py-20 text-center">
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#EDAB70]/10 text-4xl">
-            <User className="h-8 w-8 text-[#EDAB70]" />
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#D4AF37]/10 text-4xl">
+            <User className="h-8 w-8 text-[#D4AF37]" />
           </div>
           <h2 className="text-2xl font-bold">{t('track.welcome')}</h2>
           <p className="mt-2 text-white/40">Entrez le numéro de votre table pour suivre vos commandes.</p>
@@ -150,12 +150,12 @@ export default function TrackOrder() {
               value={inputName}
               onChange={(e) => { setInputName(e.target.value); setTrackError(''); }}
               onKeyDown={(e) => e.key === 'Enter' && handleFindOrders()}
-              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EDAB70]/50 transition-colors mb-4"
+              className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50 transition-colors mb-4"
             />
             {trackError && <p className="mb-3 text-xs text-red-400">{trackError}</p>}
             <button
               onClick={handleFindOrders}
-              className="w-full rounded-xl bg-[#EDAB70] py-3 text-sm font-bold text-black hover:bg-amber-400 transition-colors"
+              className="w-full rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black hover:bg-amber-400 transition-colors"
             >
               {t('track.seeMyOrders')}
             </button>
@@ -166,13 +166,13 @@ export default function TrackOrder() {
   }
 
   return (
-    <div className="min-h-screen bg-[#15110F] text-white">
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#15110F]/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#0B1512] text-white">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B1512]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-4xl items-center gap-4 px-4 py-4">
           <button onClick={() => navigate('/')} className="rounded-xl p-2 text-white/50 hover:text-white hover:bg-white/5 transition-colors">
             <ArrowLeft className="h-5 w-5" />
           </button>
-          <h1 className="text-xl font-bold tracking-tight"><span className="text-[#EDAB70]">HEBLI</span> <span className="hidden sm:inline">{t('track.myOrders')}</span></h1>
+          <h1 className="text-xl font-bold tracking-tight"><span className="text-[#D4AF37]">HEBLI</span> <span className="hidden sm:inline">{t('track.myOrders')}</span></h1>
           <div className="flex-1" />
           <LanguageSwitcher />
           <button onClick={handleLogout} className="rounded-xl p-2 text-white/30 hover:text-white hover:bg-white/5 transition-colors" title="Switch user">
@@ -202,7 +202,7 @@ export default function TrackOrder() {
                     <GlassCard className="flex items-center justify-between p-4">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-[#EDAB70]">{o.id}</span>
+                          <span className="text-sm font-bold text-[#D4AF37]">{o.id}</span>
                           <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.1em] uppercase ${statusColor[o.status]}`}>
                             {o.status}
                           </span>
@@ -215,7 +215,7 @@ export default function TrackOrder() {
                           <motion.div
                             animate={{ opacity: [0.6, 1, 0.6] }}
                             transition={{ duration: 1.5, repeat: Infinity }}
-                            className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#EDAB70]/15 px-2 py-0.5 text-[10px] font-semibold text-[#EDAB70]"
+                            className="mt-2 inline-flex items-center gap-1 rounded-full bg-[#D4AF37]/15 px-2 py-0.5 text-[10px] font-semibold text-[#D4AF37]"
                           >
                             <CreditCard className="h-2.5 w-2.5" /> Go pay at waiter
                           </motion.div>
@@ -230,7 +230,7 @@ export default function TrackOrder() {
               <div className="py-20 text-center text-white/20">
                 <Coffee className="mx-auto h-12 w-12 opacity-30" />
                 <p className="mt-4 text-sm">You haven't placed any orders yet.</p>
-                <button onClick={() => navigate('/client/menu')} className="mt-4 text-sm text-[#EDAB70] hover:text-amber-400 transition-colors">
+                <button onClick={() => navigate('/client/menu')} className="mt-4 text-sm text-[#D4AF37] hover:text-amber-400 transition-colors">
                   Browse Menu →
                 </button>
               </div>
@@ -246,7 +246,7 @@ export default function TrackOrder() {
               <div className="flex items-start justify-between">
                 <div>
                   <div className="text-xs text-white/40 tracking-wider uppercase">Order</div>
-                  <div className="mt-1 text-2xl font-bold text-[#EDAB70] tracking-wider">{selectedOrder.id}</div>
+                  <div className="mt-1 text-2xl font-bold text-[#D4AF37] tracking-wider">{selectedOrder.id}</div>
                 </div>
                 <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold tracking-[0.1em] uppercase ${statusColor[selectedOrder.status]}`}>
                   {selectedOrder.status}
@@ -263,7 +263,7 @@ export default function TrackOrder() {
                 </div>
                 <div>
                   <div className="text-xs text-white/30">Total</div>
-                  <div className="mt-1 text-sm font-bold text-[#EDAB70]">{formatMoney(selectedOrder.total)}</div>
+                  <div className="mt-1 text-sm font-bold text-[#D4AF37]">{formatMoney(selectedOrder.total)}</div>
                 </div>
               </div>
               <div className="mt-4 border-t border-white/[0.06] pt-4">
@@ -282,10 +282,10 @@ export default function TrackOrder() {
               <motion.div
                 initial={{ opacity: 0, y: -10, scale: 0.97 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                className="mb-8 overflow-hidden rounded-2xl border border-[#EDAB70]/40 bg-gradient-to-br from-[#EDAB70]/15 to-[#D0824F]/5 p-5 relative"
+                className="mb-8 overflow-hidden rounded-2xl border border-[#D4AF37]/40 bg-gradient-to-br from-[#D4AF37]/15 to-amber-600/5 p-5 relative"
               >
                 <motion.div
-                  className="absolute inset-0 bg-[#EDAB70]/10"
+                  className="absolute inset-0 bg-[#D4AF37]/10"
                   animate={{ opacity: [0.15, 0.35, 0.15] }}
                   transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
                 />
@@ -293,15 +293,15 @@ export default function TrackOrder() {
                   <motion.div
                     animate={{ scale: [1, 1.12, 1] }}
                     transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#EDAB70] text-black"
+                    className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#D4AF37] text-black"
                   >
                     <CreditCard className="h-6 w-6" />
                   </motion.div>
                   <div className="flex-1">
-                    <div className="text-base font-bold text-[#EDAB70]">Your order is ready! 🎉</div>
+                    <div className="text-base font-bold text-[#D4AF37]">Your order is ready! 🎉</div>
                     <div className="mt-0.5 text-sm text-white/70">
                       Please go to the <span className="font-semibold text-white">waiter</span> to pay{' '}
-                      <span className="font-semibold text-[#EDAB70]">{formatMoney(selectedOrder.total)}</span> and collect your order.
+                      <span className="font-semibold text-[#D4AF37]">{formatMoney(selectedOrder.total)}</span> and collect your order.
                     </div>
                   </div>
                 </div>
@@ -313,7 +313,7 @@ export default function TrackOrder() {
               <div className="relative">
                 <div className="absolute left-[19px] top-2 bottom-2 w-0.5 bg-white/[0.06]" />
                 <motion.div
-                  className="absolute left-[19px] top-2 w-0.5 bg-gradient-to-b from-[#EDAB70] to-[#E69455]"
+                  className="absolute left-[19px] top-2 w-0.5 bg-gradient-to-b from-[#D4AF37] to-amber-400"
                   initial={{ height: '0%' }}
                   animate={{ height: `${((currentStepIndex + 1) / statusSteps.length) * 100}%` }}
                   transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
@@ -326,7 +326,7 @@ export default function TrackOrder() {
                       <motion.div key={step.status} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }} className="flex gap-4">
                         <div className="relative z-10">
                           {isCompleted ? (
-                            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className={`flex h-10 w-10 items-center justify-center rounded-full shadow-lg ${isCurrent ? 'bg-[#EDAB70] text-black shadow-[#EDAB70]/30' : 'bg-green-500/20 text-green-400'}`}>
+                            <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className={`flex h-10 w-10 items-center justify-center rounded-full shadow-lg ${isCurrent ? 'bg-[#D4AF37] text-black shadow-[#D4AF37]/30' : 'bg-green-500/20 text-green-400'}`}>
                               <CheckCircle2 className="h-5 w-5" />
                             </motion.div>
                           ) : (
@@ -336,7 +336,7 @@ export default function TrackOrder() {
                           )}
                         </div>
                         <div className={`flex-1 pt-1 ${!isCompleted ? 'opacity-30' : ''}`}>
-                          <div className={`text-sm font-semibold ${isCurrent ? 'text-[#EDAB70]' : 'text-white'}`}>{t(step.labelKey)}</div>
+                          <div className={`text-sm font-semibold ${isCurrent ? 'text-[#D4AF37]' : 'text-white'}`}>{t(step.labelKey)}</div>
                           <div className="mt-0.5 text-xs text-white/40">{t(step.descKey)}</div>
                         </div>
                       </motion.div>

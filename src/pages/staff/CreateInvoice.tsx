@@ -135,7 +135,7 @@ export default function CreateInvoice() {
   const formattedTime = displayDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
   return (
-    <div className="min-h-screen bg-[#15110F] text-white">
+    <div className="min-h-screen bg-[#0B1512] text-white">
       {/* Print styles — only the invoice paper prints, no chrome */}
       <style>{`
         @media print {
@@ -161,7 +161,7 @@ export default function CreateInvoice() {
       `}</style>
 
       {/* Top bar — hidden when printing */}
-      <header className="no-print sticky top-0 z-40 border-b border-white/[0.06] bg-[#15110F]/80 backdrop-blur-xl">
+      <header className="no-print sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B1512]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
           <button
             onClick={() => navigate(user?.role === 'Administrator' ? '/owner' : '/cashier')}
@@ -171,8 +171,8 @@ export default function CreateInvoice() {
           </button>
           <div className="min-w-0">
             <h1 className="text-lg font-bold tracking-tight flex items-center gap-2">
-              <FileText className="h-5 w-5 text-[#EDAB70]" />
-              <span className="text-[#EDAB70]">HEBLI</span> <span className="hidden sm:inline">Facture</span>
+              <FileText className="h-5 w-5 text-[#D4AF37]" />
+              <span className="text-[#D4AF37]">HEBLI</span> <span className="hidden sm:inline">Facture</span>
             </h1>
             <p className="text-[10px] sm:text-xs text-white/30">{user?.name}</p>
           </div>
@@ -191,14 +191,14 @@ export default function CreateInvoice() {
             <button
               onClick={handleSave}
               disabled={!selectedSupplier || lines.length === 0}
-              className="rounded-xl bg-[#EDAB70] px-4 py-2 text-xs font-bold text-black hover:bg-amber-400 disabled:opacity-30 transition-colors flex items-center gap-1.5"
+              className="rounded-xl bg-[#D4AF37] px-4 py-2 text-xs font-bold text-black hover:bg-amber-400 disabled:opacity-30 transition-colors flex items-center gap-1.5"
             >
               <Save className="h-4 w-4" /> Save Invoice
             </button>
           ) : !readOnlyInvoice ? (
             <button
               onClick={handleNew}
-              className="rounded-xl bg-[#EDAB70] px-4 py-2 text-xs font-bold text-black hover:bg-amber-400 transition-colors flex items-center gap-1.5"
+              className="rounded-xl bg-[#D4AF37] px-4 py-2 text-xs font-bold text-black hover:bg-amber-400 transition-colors flex items-center gap-1.5"
             >
               <Plus className="h-4 w-4" /> New
             </button>
@@ -223,18 +223,18 @@ export default function CreateInvoice() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="print-area rounded-3xl border border-white/[0.06] bg-[#201A17] shadow-2xl"
+          className="print-area rounded-3xl border border-white/[0.06] bg-[#0E1A16] shadow-2xl"
         >
           {/* HEAD */}
           <div className="p-6 sm:p-10 border-b border-white/[0.06]">
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div>
-                <div className="text-3xl sm:text-4xl font-black tracking-tight text-[#EDAB70] print-gold">HEBLI</div>
+                <div className="text-3xl sm:text-4xl font-black tracking-tight text-[#D4AF37] print-gold">HEBLI</div>
                 <div className="mt-1 text-[11px] tracking-[0.2em] text-white/40 uppercase">Premium Coffee · Facture</div>
               </div>
               <div className="text-right">
                 <div className="text-[10px] uppercase tracking-wider text-white/40">Facture N°</div>
-                <div className="text-xl font-bold text-[#EDAB70] print-gold tracking-wider">{saved ? saved.number : invoiceNumber}</div>
+                <div className="text-xl font-bold text-[#D4AF37] print-gold tracking-wider">{saved ? saved.number : invoiceNumber}</div>
                 <div className="mt-2 text-[10px] uppercase tracking-wider text-white/40">Date</div>
                 <div className="text-sm font-semibold">{formattedDate}</div>
                 <div className="text-[10px] text-white/40">{formattedTime}</div>
@@ -265,11 +265,11 @@ export default function CreateInvoice() {
                 <select
                   value={selectedSupplier?.id || ''}
                   onChange={(e) => handleSupplierChange(e.target.value)}
-                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-[#EDAB70]/50"
+                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white outline-none focus:border-[#D4AF37]/50"
                 >
-                  <option value="" className="bg-[#2B231F]">— Select a supplier —</option>
+                  <option value="" className="bg-[#12211C]">— Select a supplier —</option>
                   {suppliers.map((s) => (
-                    <option key={s.id} value={s.id} className="bg-[#2B231F]">
+                    <option key={s.id} value={s.id} className="bg-[#12211C]">
                       {s.name} ({s.products.length} products)
                     </option>
                   ))}
@@ -279,8 +279,8 @@ export default function CreateInvoice() {
 
             {/* Add article row */}
             {selectedSupplier && !saved && (
-              <div className="no-print rounded-xl border border-[#EDAB70]/15 bg-[#EDAB70]/[0.04] p-4">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[#EDAB70]/80 mb-3">
+              <div className="no-print rounded-xl border border-[#D4AF37]/15 bg-[#D4AF37]/[0.04] p-4">
+                <div className="text-xs font-semibold uppercase tracking-wider text-[#D4AF37]/80 mb-3">
                   Add Article
                 </div>
                 {productOptions.length === 0 ? (
@@ -294,9 +294,9 @@ export default function CreateInvoice() {
                       onChange={(e) => setPickProductId(e.target.value)}
                       className="col-span-8 sm:col-span-8 rounded-lg border border-white/[0.08] bg-black/30 px-3 py-2 text-sm text-white outline-none"
                     >
-                      <option value="" className="bg-[#2B231F]">— Choose article —</option>
+                      <option value="" className="bg-[#12211C]">— Choose article —</option>
                       {productOptions.map((p) => (
-                        <option key={p.id} value={p.id} className="bg-[#2B231F]">
+                        <option key={p.id} value={p.id} className="bg-[#12211C]">
                           {p.name}{p.unit ? ` / ${p.unit}` : ''} — {formatMoney(p.price)}
                         </option>
                       ))}
@@ -312,7 +312,7 @@ export default function CreateInvoice() {
                     <button
                       onClick={addLine}
                       disabled={!pickProductId}
-                      className="col-span-1 sm:col-span-1 rounded-lg bg-[#EDAB70] text-black font-bold hover:bg-amber-400 disabled:opacity-30 transition-colors flex items-center justify-center"
+                      className="col-span-1 sm:col-span-1 rounded-lg bg-[#D4AF37] text-black font-bold hover:bg-amber-400 disabled:opacity-30 transition-colors flex items-center justify-center"
                     >
                       <Plus className="h-4 w-4" />
                     </button>
@@ -348,7 +348,7 @@ export default function CreateInvoice() {
                         <td className="px-4 py-2.5 font-medium">{l.productName}</td>
                         <td className="px-4 py-2.5 text-right text-white/60">{formatMoney(l.unitPrice)}</td>
                         <td className="px-4 py-2.5 text-right">{l.quantity}</td>
-                        <td className="px-4 py-2.5 text-right font-bold text-[#EDAB70] print-gold">
+                        <td className="px-4 py-2.5 text-right font-bold text-[#D4AF37] print-gold">
                           {formatMoney((l.unitPrice * l.quantity))}
                         </td>
                         <td className="no-print px-2 py-2 text-right">
@@ -389,11 +389,11 @@ export default function CreateInvoice() {
           </div>
 
           {/* FOOT — total */}
-          <div className="p-6 sm:p-10 border-t-2 border-[#EDAB70]/40 bg-gradient-to-r from-[#EDAB70]/5 to-transparent print-bg-light">
+          <div className="p-6 sm:p-10 border-t-2 border-[#D4AF37]/40 bg-gradient-to-r from-[#D4AF37]/5 to-transparent print-bg-light">
             <div className="flex items-center justify-between flex-wrap gap-3">
               <div>
                 <div className="text-[10px] uppercase tracking-[0.2em] text-white/40">Total Consommation</div>
-                <div className="text-3xl sm:text-4xl font-black text-[#EDAB70] print-gold tracking-tight mt-1">
+                <div className="text-3xl sm:text-4xl font-black text-[#D4AF37] print-gold tracking-tight mt-1">
                   {formatMoney(total)}
                 </div>
               </div>
@@ -411,7 +411,7 @@ export default function CreateInvoice() {
             <button
               onClick={handleSave}
               disabled={!selectedSupplier || lines.length === 0}
-              className="flex-1 rounded-xl bg-[#EDAB70] py-3 text-sm font-bold text-black hover:bg-amber-400 disabled:opacity-30 transition-colors flex items-center justify-center gap-2"
+              className="flex-1 rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black hover:bg-amber-400 disabled:opacity-30 transition-colors flex items-center justify-center gap-2"
             >
               <Save className="h-4 w-4" /> Save Invoice
             </button>
@@ -422,7 +422,7 @@ export default function CreateInvoice() {
                   <Printer className="h-4 w-4" /> Print
                 </button>
               )}
-              <button onClick={handleNew} className="flex-1 rounded-xl bg-[#EDAB70] py-3 text-sm font-bold text-black flex items-center justify-center gap-2">
+              <button onClick={handleNew} className="flex-1 rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black flex items-center justify-center gap-2">
                 <Plus className="h-4 w-4" /> New
               </button>
             </>

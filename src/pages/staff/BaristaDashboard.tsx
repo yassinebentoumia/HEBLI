@@ -176,15 +176,15 @@ export default function BaristaDashboard() {
     .sort((a, b) => new Date(b.updatedAt || b.createdAt).getTime() - new Date(a.updatedAt || a.createdAt).getTime());
 
   return (
-    <div className="workroom min-h-screen bg-[#15110F] text-white">
+    <div className="min-h-screen bg-[#0B1512] text-white">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#15110F]/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B1512]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center gap-2 sm:gap-4 px-3 sm:px-4 py-3 flex-wrap">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <HebliMark className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0" />
             <div className="min-w-0">
               <h1 className="text-base sm:text-lg font-bold tracking-tight truncate">
-                <span className="text-[#EDAB70] tracking-[0.15em]">HEBLI</span> <span className="hidden sm:inline">{user ? getStaffTitle(user) : 'Barista'}</span>
+                <span className="text-[#D4AF37] tracking-[0.15em]">HEBLI</span> <span className="hidden sm:inline">{user ? getStaffTitle(user) : 'Barista'}</span>
               </h1>
               <p className="text-[10px] sm:text-xs text-white/30 truncate">{user?.name}</p>
             </div>
@@ -202,7 +202,7 @@ export default function BaristaDashboard() {
             }}
             className={`flex items-center gap-1.5 rounded-xl border px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-semibold transition-colors ${
               soundOn
-                ? 'border-[#EDAB70]/30 bg-[#EDAB70]/10 text-[#EDAB70]'
+                ? 'border-[#D4AF37]/30 bg-[#D4AF37]/10 text-[#D4AF37]'
                 : 'border-white/[0.08] bg-white/[0.02] text-white/40 hover:text-white'
             }`}
             title={soundOn ? 'Order alert sound ON — tap to mute' : 'Sound is OFF — tap to enable'}
@@ -233,8 +233,8 @@ export default function BaristaDashboard() {
             exit={{ y: -60, opacity: 0 }}
             className="fixed left-1/2 top-4 z-50 -translate-x-1/2"
           >
-            <div className="flex items-center gap-3 rounded-2xl border border-[#EDAB70]/30 bg-[#2B231F] px-6 py-3 shadow-2xl shadow-[#EDAB70]/10">
-              <Bell className="h-4 w-4 text-[#EDAB70]" />
+            <div className="flex items-center gap-3 rounded-2xl border border-[#D4AF37]/30 bg-[#12211C] px-6 py-3 shadow-2xl shadow-[#D4AF37]/10">
+              <Bell className="h-4 w-4 text-[#D4AF37]" />
               <span className="text-sm font-medium">{notification}</span>
             </div>
           </motion.div>
@@ -273,7 +273,7 @@ export default function BaristaDashboard() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Rechercher commande, client, produit, note..."
-            className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] py-3 pl-11 pr-10 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#EDAB70]/50"
+            className="w-full rounded-2xl border border-white/[0.08] bg-white/[0.03] py-3 pl-11 pr-10 text-sm text-white placeholder:text-white/30 outline-none focus:border-[#D4AF37]/50"
           />
           {search && (
             <button
@@ -307,7 +307,7 @@ export default function BaristaDashboard() {
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <div className="flex items-center gap-3">
-                            <span className="text-lg font-bold text-[#EDAB70]">{order.id}</span>
+                            <span className="text-lg font-bold text-[#D4AF37]">{order.id}</span>
                             <StatusBadge status={order.status} />
                           </div>
                           <div className="mt-2 flex items-center gap-2 text-sm text-white/50">
@@ -330,7 +330,7 @@ export default function BaristaDashboard() {
                             <div className="text-xs text-amber-400/80 flex items-center gap-1 font-mono">
                               <Clock className="h-3 w-3" /> <LiveTimer startTime={order.createdAt} />
                             </div>
-                            <div className="text-sm font-bold text-[#EDAB70]">{formatMoney(order.total)}</div>
+                            <div className="text-sm font-bold text-[#D4AF37]">{formatMoney(order.total)}</div>
                           </div>
                         </div>
                       </div>
@@ -395,7 +395,7 @@ export default function BaristaDashboard() {
                             <div className="text-xs text-blue-400/80 flex items-center gap-1 font-mono">
                               <Timer className="h-3 w-3" /> <LiveTimer startTime={order.createdAt} />
                             </div>
-                            <div className="text-sm font-bold text-[#EDAB70]">{formatMoney(order.total)}</div>
+                            <div className="text-sm font-bold text-[#D4AF37]">{formatMoney(order.total)}</div>
                           </div>
                         </div>
                       </div>
@@ -556,11 +556,11 @@ export default function BaristaDashboard() {
               className="fixed inset-0 z-[9998] bg-black/70 backdrop-blur-sm" onClick={() => setChatOpen(false)} />
             <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#201A17] border-l border-white/[0.06] shadow-2xl flex flex-col">
-              <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#15110F] flex-shrink-0">
+              className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#0E1A16] border-l border-white/[0.06] shadow-2xl flex flex-col">
+              <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#0B1512] flex-shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDAB70]/15 flex-shrink-0">
-                    <MessageCircle className="h-5 w-5 text-[#EDAB70]" />
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15 flex-shrink-0">
+                    <MessageCircle className="h-5 w-5 text-[#D4AF37]" />
                   </div>
                   <div className="min-w-0">
                     <h2 className="text-lg font-bold">Chat avec le serveur</h2>

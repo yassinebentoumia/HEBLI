@@ -36,8 +36,8 @@ export default function RequireAuth({ children, role }: Props) {
 
   if (state === 'checking') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#15110F]">
-        <Loader2 className="h-7 w-7 animate-spin text-[#EDAB70]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#0B1512]">
+        <Loader2 className="h-7 w-7 animate-spin text-[#D4AF37]" />
       </div>
     );
   }

@@ -110,7 +110,7 @@ export default function StaffTopBar({ onLogout }: StaffTopBarProps) {
         {/* Staff title + stars (compact) */}
         {user && (
           <div
-            className="hidden md:flex items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-2.5 py-2 text-[11px] font-semibold text-[#EDAB70]"
+            className="hidden md:flex items-center gap-1.5 rounded-xl border border-white/[0.06] bg-white/[0.02] px-2.5 py-2 text-[11px] font-semibold text-[#D4AF37]"
             title={`${user.name} — ${staffTitle}`}
           >
             <span className="uppercase tracking-wider">{staffTitle}</span>
@@ -119,7 +119,7 @@ export default function StaffTopBar({ onLogout }: StaffTopBarProps) {
                 {[1, 2, 3].map((s) => (
                   <Star
                     key={s}
-                    className={`h-2.5 w-2.5 ${s <= stars ? 'fill-[#EDAB70] text-[#EDAB70]' : 'text-white/15'}`}
+                    className={`h-2.5 w-2.5 ${s <= stars ? 'fill-[#D4AF37] text-[#D4AF37]' : 'text-white/15'}`}
                   />
                 ))}
               </span>
@@ -200,12 +200,12 @@ export default function StaffTopBar({ onLogout }: StaffTopBarProps) {
               <motion.div
                 initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#201A17] border-l border-white/[0.06] shadow-2xl flex flex-col"
+                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#0E1A16] border-l border-white/[0.06] shadow-2xl flex flex-col"
               >
-                <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#15110F] flex-shrink-0">
+                <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#0B1512] flex-shrink-0">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDAB70]/15 flex-shrink-0">
-                      <Bell className="h-5 w-5 text-[#EDAB70]" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15 flex-shrink-0">
+                      <Bell className="h-5 w-5 text-[#D4AF37]" />
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-lg font-bold">Notifications</h2>
@@ -258,12 +258,12 @@ export default function StaffTopBar({ onLogout }: StaffTopBarProps) {
               <motion.div
                 initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }}
                 transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#201A17] border-l border-white/[0.06] shadow-2xl flex flex-col"
+                className="fixed inset-y-0 right-0 z-[9999] w-full sm:w-[460px] bg-[#0E1A16] border-l border-white/[0.06] shadow-2xl flex flex-col"
               >
-                <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#15110F] flex-shrink-0">
+                <div className="flex items-center justify-between p-5 border-b border-white/[0.06] bg-[#0B1512] flex-shrink-0">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EDAB70]/15 flex-shrink-0">
-                      <MessageCircle className="h-5 w-5 text-[#EDAB70]" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D4AF37]/15 flex-shrink-0">
+                      <MessageCircle className="h-5 w-5 text-[#D4AF37]" />
                     </div>
                     <div className="min-w-0">
                       <h2 className="text-lg font-bold">Team Chat</h2>

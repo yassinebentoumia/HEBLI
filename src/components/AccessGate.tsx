@@ -52,20 +52,20 @@ export default function AccessGate({ children }: { children: React.ReactNode }) 
 
   if (state === 'checking') {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#15110F]">
-        <Loader2 className="h-8 w-8 animate-spin text-[#EDAB70]" />
+      <div className="flex min-h-screen items-center justify-center bg-[#0B1512]">
+        <Loader2 className="h-8 w-8 animate-spin text-[#D4AF37]" />
       </div>
     );
   }
 
   if (state === 'blocked') {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#15110F] px-6 text-center text-white">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B1512] px-6 text-center text-white">
         <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-red-500/10 border border-red-500/20">
           <WifiOff className="h-10 w-10 text-red-400" />
         </div>
         <h1 className="mt-6 text-2xl font-bold">
-          <span className="text-[#EDAB70]">HEBLI</span> — Wi-Fi requis
+          <span className="text-[#D4AF37]">HEBLI</span> — Wi-Fi requis
         </h1>
         <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/50">
           Ce menu est disponible uniquement pour les clients connectés au Wi-Fi du café.
@@ -78,7 +78,7 @@ export default function AccessGate({ children }: { children: React.ReactNode }) 
         <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row">
           <button
             onClick={check}
-            className="inline-flex items-center gap-2 rounded-2xl bg-[#EDAB70] px-6 py-3 text-sm font-bold text-black hover:bg-amber-400 transition-colors active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-[#D4AF37] px-6 py-3 text-sm font-bold text-black hover:bg-amber-400 transition-colors active:scale-[0.98]"
           >
             <RefreshCw className="h-4 w-4" /> Réessayer
           </button>

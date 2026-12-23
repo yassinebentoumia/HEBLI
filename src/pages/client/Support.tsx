@@ -68,14 +68,14 @@ export default function Support() {
   };
 
   return (
-    <div className="customer-room min-h-screen bg-[#15110F] text-white">
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#15110F]/80 backdrop-blur-xl">
+    <div className="min-h-screen bg-[#0B1512] text-white">
+      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#0B1512]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-2xl items-center gap-4 px-4 py-4">
           <button onClick={() => navigate('/')} className="rounded-xl p-2 text-white/50 hover:text-white hover:bg-white/5 transition-colors">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <h1 className="text-xl font-bold tracking-tight">
-            <span className="text-[#EDAB70]">HEBLI</span> Support
+            <span className="text-[#D4AF37]">HEBLI</span> Support
           </h1>
         </div>
       </header>
@@ -107,7 +107,7 @@ export default function Support() {
             {activeTicket.status === 'accepted' ? (
               <GlassCard hover={false}>
                 <h3 className="text-sm font-semibold tracking-wider uppercase text-white/40 mb-4 flex items-center gap-2">
-                  <MessageCircle className="h-4 w-4 text-[#EDAB70]" /> Chat with Owner
+                  <MessageCircle className="h-4 w-4 text-[#D4AF37]" /> Chat with Owner
                 </h3>
                 <ChatPanel
                   conversationId={`ticket:${activeTicket.id}`}
@@ -131,7 +131,7 @@ export default function Support() {
             {/* New request form */}
             <GlassCard className="mb-8" hover={false}>
               <div className="flex items-center gap-2 mb-4">
-                <LifeBuoy className="h-5 w-5 text-[#EDAB70]" />
+                <LifeBuoy className="h-5 w-5 text-[#D4AF37]" />
                 <h2 className="text-lg font-bold">Contact the Owner</h2>
               </div>
               <p className="text-sm text-white/40 mb-5">
@@ -141,22 +141,22 @@ export default function Support() {
                 <input
                   type="text" placeholder="Your name"
                   value={clientName} onChange={(e) => setClientName(e.target.value)}
-                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EDAB70]/50"
+                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50"
                 />
                 <input
                   type="text" placeholder="Subject (e.g. Cold coffee, Refund...)"
                   value={subject} onChange={(e) => setSubject(e.target.value)}
-                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EDAB70]/50"
+                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50"
                 />
                 <textarea
                   placeholder="Describe your request or complaint..."
                   value={message} onChange={(e) => setMessage(e.target.value)} rows={4}
-                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#EDAB70]/50 resize-none"
+                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-sm text-white placeholder:text-white/20 outline-none focus:border-[#D4AF37]/50 resize-none"
                 />
                 <button
                   onClick={submitTicket}
                   disabled={!clientName.trim() || !subject.trim() || !message.trim()}
-                  className="w-full rounded-xl bg-[#EDAB70] py-3 text-sm font-bold text-black hover:bg-amber-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
+                  className="w-full rounded-xl bg-[#D4AF37] py-3 text-sm font-bold text-black hover:bg-amber-400 disabled:opacity-30 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2"
                 >
                   <Send className="h-4 w-4" /> Send Request
                 </button>
@@ -172,7 +172,7 @@ export default function Support() {
                     <GlassCard className="flex items-center justify-between p-4">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-bold text-[#EDAB70]">{t.id}</span>
+                          <span className="text-sm font-bold text-[#D4AF37]">{t.id}</span>
                           <span className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold tracking-wider uppercase ${
                             t.status === 'accepted' ? 'border-green-500/20 bg-green-500/10 text-green-400' :
                             t.status === 'closed' ? 'border-white/10 bg-white/5 text-white/40' :
